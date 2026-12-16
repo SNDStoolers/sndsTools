@@ -41,7 +41,7 @@ Authors@R: c(
     )
     )
 Description: Code d'extraction de données du SNDS.
-License: EUPL
+License: BSD_3_clause + file LICENSE
 Encoding: UTF-8
 Roxygen: list(markdown = TRUE)
 Suggests:
