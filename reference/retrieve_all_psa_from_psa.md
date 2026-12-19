@@ -26,12 +26,7 @@ d'inclusion :
 ## Usage
 
 ``` r
-retrieve_all_psa_from_psa(
-  ben_table_name,
-  check_arc_table = TRUE,
-  output_table_name = NULL,
-  conn = NULL
-)
+retrieve_all_psa_from_psa(ben_table_name, check_arc_table = TRUE, conn = NULL)
 ```
 
 ## Arguments
@@ -48,12 +43,6 @@ retrieve_all_psa_from_psa(
   sont également consultées pour la recherche des `BEN_IDT_ANO` et des
   critères de sélection.
 
-- output_table_name:
-
-  Character Optionnel. Si fourni, les résultats seront sauvegardés dans
-  une table portant ce nom dans Oracle. Sinon la table en sortie est
-  retournée sous la forme d'un data.frame oracle lazy.
-
 - conn:
 
   DBI connection Optionnel Une connexion à la base de données Oracle. Si
@@ -65,13 +54,9 @@ A partir d'une table avec `BEN_IDT_ANO`, la fonction retournera
 l'ensemble des `BEN_NIR_PSA` + `BEN_RNG_GEM` associés au `BEN_IDT_ANO`
 dans une table dédoublonnée. La table en sortie est une copie de(s)
 référentiel(s) `IR_BEN_R` (et `IR_BEN_R_ARC`) relatifs aux `BEN_IDT_ANO`
-impliqués et enregistrée sous Oracle ou retournée sous la forme d'un
-data.frame lazy. Si output_table_name est `NULL`, retourne un data.frame
-lazy. Si output_table_name est fourni, sauvegarde les résultats dans la
-table spécifiée dans Oracle et retourne `NULL` de manière invisible.
-Dans les deux cas les colonnes de la table de sortie sont celles des
-tables `IR_BEN_R` et `IR_BEN_R_ARC` auxquelles sont ajoutées les
-variables binaires:
+impliqués, retournée sous la forme d'une lazy table. Les colonnes de la
+table de sortie sont celles des tables `IR_BEN_R` et `IR_BEN_R_ARC`
+auxquelles sont ajoutées les variables binaires:
 
 - `psa_w_multiple_idt_or_nir` (Logical): permet de vérifier que chaque
   BEN_NIR_PSA est associé à un seul `BEN_IDT_ANO` ou `BEN_NIR_ANO`. Si
@@ -137,12 +122,6 @@ psa_sample_2 <- dplyr::tbl(conn, "IR_BEN_R") |>
 dbWriteTable(conn, "PSA_SAMP_2", psa_sample_2, overwrite = TRUE)
 # Récupération de la table en format tibble
 retrieve_all_psa_from_psa(conn = conn, ben_table_name = "PSA_SAMP_2")
-# Récupération et enregistrement de la table dans Oracle
-retrieve_all_psa_from_psa(
-  ben_table_name = "PSA_SAMP_2",
-  output_table_name = "TEST_SAVE_ORACLE",
-  conn = conn,
-)
 # Récupération de la table sans considérer la table de référentiel archivée
 retrieve_all_psa_from_psa(
   ben_table_name = "PSA_SAMP_2",

@@ -106,9 +106,9 @@ Dans cet ordre de priorité :
 
 ### Valeur de retour
 
-- Par défaut, les fonctions retournent un data.frame. Si l’argument
-  `output_table_name` est spécifié, la fonction écrit la table dans la
-  base de données Oracle et retourne NULL.
+- Les fonctions retournent une lazy table. Pour l’écrire dans Oracle,
+  utiliser
+  [`create_table_from_query()`](https://sndstoolers.github.io/sndsTools/reference/create_table_from_query.md).
 
 - Format de la table de sortie : un data.frame avec une ligne par
   événement de soin. Les colonnes sont au minimum l’identifiant patient
@@ -121,8 +121,7 @@ Dans cet ordre de priorité :
 
 - Gestion des tables :
 
-  - Pas d’overwrite sur une table existante avec le même nom que la
-    table de sortie `output_table_name`.
+  - Pas d’overwrite sur une table existante.
 
   - Pas de suppression d’une table que l’on n’a pas créé dans la même
     fonction.

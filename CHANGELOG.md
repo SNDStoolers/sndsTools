@@ -6,6 +6,26 @@ The format is based on [Keep a
 Changelog](https://keepachangelog.com/en/1.0.0/), and this project
 adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## \[Unreleased\]
+
+### Changed
+
+- **MAJOR** Removed `output_table_name` from
+  [`retrieve_psa()`](https://sndstoolers.github.io/sndsTools/reference/retrieve_psa.md),
+  [`retrieve_all_psa_from_idt()`](https://sndstoolers.github.io/sndsTools/reference/retrieve_all_psa_from_idt.md)
+  and
+  [`retrieve_all_psa_from_psa()`](https://sndstoolers.github.io/sndsTools/reference/retrieve_all_psa_from_psa.md):
+  they return a lazy table. Use
+  [`create_table_from_query()`](https://sndstoolers.github.io/sndsTools/reference/create_table_from_query.md)
+  to save it in Oracle.
+- Messages use `logger` instead of
+  [`print()`](https://rdrr.io/r/base/print.html).
+
+### Fixed
+
+- [`extract_drugs_erphaf()`](https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erphaf.md)
+  with `patients_ids_filter` no longer fails when dplyr is not attached.
+
 ## \[0.3.1\] - 2026-09-04
 
 Contributors : Matthieu Doutreligne, Thomas Soeiro, Victor Bret

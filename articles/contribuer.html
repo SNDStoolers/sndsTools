@@ -189,9 +189,8 @@ les tables sources.</p></li>
 <h3 id="valeur-de-retour">Valeur de retour<a class="anchor" aria-label="anchor" href="#valeur-de-retour"></a>
 </h3>
 <ul>
-<li><p>Par défaut, les fonctions retournent un data.frame. Si l’argument
-<code>output_table_name</code> est spécifié, la fonction écrit la table
-dans la base de données Oracle et retourne NULL.</p></li>
+<li><p>Les fonctions retournent une lazy table. Pour l’écrire dans
+Oracle, utiliser <code><a href="../reference/create_table_from_query.html">create_table_from_query()</a></code>.</p></li>
 <li><p>Format de la table de sortie : un data.frame avec une ligne par
 événement de soin. Les colonnes sont au minimum l’identifiant patient
 ((<code>BEN_NIR_PSA</code>, <code>BEN_RNG_GEM</code>) ou
@@ -208,8 +207,7 @@ snake_case.</p></li>
 <li>
 <p>Gestion des tables :</p>
 <ul>
-<li><p>Pas d’overwrite sur une table existante avec le même nom que la
-table de sortie <code>output_table_name</code>.</p></li>
+<li><p>Pas d’overwrite sur une table existante.</p></li>
 <li><p>Pas de suppression d’une table que l’on n’a pas créé dans la même
 fonction.</p></li>
 </ul>

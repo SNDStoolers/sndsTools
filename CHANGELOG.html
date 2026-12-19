@@ -51,6 +51,20 @@
 <p>All notable changes to this project will be documented in this file.</p>
 <p>The format is based on <a href="https://keepachangelog.com/en/1.0.0/" class="external-link">Keep a Changelog</a>, and this project adheres to <a href="https://semver.org/spec/v2.0.0.html" class="external-link">Semantic Versioning</a>.</p>
 <div class="section level2">
+<h2 id="unreleased">[Unreleased]<a class="anchor" aria-label="anchor" href="#unreleased"></a></h2>
+<div class="section level3">
+<h3 id="changed">Changed<a class="anchor" aria-label="anchor" href="#changed"></a></h3>
+<ul><li>
+<strong>MAJOR</strong> Removed <code>output_table_name</code> from <code><a href="reference/retrieve_psa.html">retrieve_psa()</a></code>, <code><a href="reference/retrieve_all_psa_from_idt.html">retrieve_all_psa_from_idt()</a></code> and <code><a href="reference/retrieve_all_psa_from_psa.html">retrieve_all_psa_from_psa()</a></code>: they return a lazy table. Use <code><a href="reference/create_table_from_query.html">create_table_from_query()</a></code> to save it in Oracle.</li>
+<li>Messages use <code>logger</code> instead of <code><a href="https://rdrr.io/r/base/print.html" class="external-link">print()</a></code>.</li>
+</ul></div>
+<div class="section level3">
+<h3 id="fixed">Fixed<a class="anchor" aria-label="anchor" href="#fixed"></a></h3>
+<ul><li>
+<code><a href="reference/extract_drugs_erphaf.html">extract_drugs_erphaf()</a></code> with <code>patients_ids_filter</code> no longer fails when dplyr is not attached.</li>
+</ul></div>
+</div>
+<div class="section level2">
 <h2 id="id_031---2026-09-04">[0.3.1] - 2026-09-04<a class="anchor" aria-label="anchor" href="#id_031---2026-09-04"></a></h2>
 <p>Contributors : Matthieu Doutreligne, Thomas Soeiro, Victor Bret</p>
 <ul><li><p>More efficient version of <code><a href="reference/extract_drugs_erphaf.html">extract_drugs_erphaf()</a></code> exploiting the index on <code>PHA_CIP_C13</code> to accelerate the filtering of the drugs by CIP code. (#128)</p></li>
@@ -67,14 +81,14 @@
 <li>Added <code>extract_ij_erprfs()</code> - extracts daily indemnity (Indemnité Journalières) data from the <code>er_prfs</code> table. Built as an indicator (<code>extract_indicateurs</code>) function on top of <code>extract_consultations_erprsf</code>.</li>
 </ul></div>
 <div class="section level3">
-<h3 id="changed">Changed<a class="anchor" aria-label="anchor" href="#changed"></a></h3>
+<h3 id="changed-1">Changed<a class="anchor" aria-label="anchor" href="#changed-1"></a></h3>
 <ul><li>
 <strong>MAJOR</strong> Every extract function now returns either a lazy table or save it to oracle table, depending on output_table_name parameter. If output_table_name is NULL, the function returns a lazy table, otherwise it saves the result to oracle table and returns NULL. (#124)</li>
 <li>Declared <code>tibble</code> in <code>Suggests</code> (used by the <code><a href="reference/extract_deaths.html">extract_deaths()</a></code> tests via <code><a href="https://tibble.tidyverse.org/reference/tribble.html" class="external-link">tibble::tribble()</a></code>).</li>
 <li>Documentation generated with roxygen2 8.0.0; removed <code>quarto</code> from <code>VignetteBuilder</code> (unblocks <code>make check</code> and <code>make site</code>).</li>
 </ul></div>
 <div class="section level3">
-<h3 id="fixed">Fixed<a class="anchor" aria-label="anchor" href="#fixed"></a></h3>
+<h3 id="fixed-1">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1"></a></h3>
 <ul><li>
 <code><a href="reference/extract_stays_mcob.html">extract_stays_mcob()</a></code>: write the temporary patient-ids table with <code>overwrite = TRUE</code> and remove it at the end of the function, avoiding collisions and leftover temporary tables on repeated calls.</li>
 <li>The oracle SNDS tables are read with <code><a href="reference/tbl_oracle.html">tbl_oracle()</a></code> (#126), which add to the table names the user profile (<code>PROFIL_XXX</code>), guessed from its Oracle ID. The table connexion (after 2025) without the schema declaration ware broken due to an update on the servers (“modifications ADGP”).</li>
@@ -95,14 +109,14 @@
 <li>Added to vignette <code>contribuer.Rmd</code> API conventions</li>
 </ul></div>
 <div class="section level3">
-<h3 id="changed-1">Changed<a class="anchor" aria-label="anchor" href="#changed-1"></a></h3>
+<h3 id="changed-2">Changed<a class="anchor" aria-label="anchor" href="#changed-2"></a></h3>
 <ul><li>Simplified and improved the “prise en main” (getting started) vignette</li>
 <li>Moved <code>connexion</code> parameter to last position in all functions for API consistency</li>
 <li>Changed constants from <code>constants()</code> function to direct variable exports</li>
 <li>Renamed all extraction functions to be consistent with the API naming convention</li>
 </ul></div>
 <div class="section level3">
-<h3 id="fixed-1">Fixed<a class="anchor" aria-label="anchor" href="#fixed-1"></a></h3>
+<h3 id="fixed-2">Fixed<a class="anchor" aria-label="anchor" href="#fixed-2"></a></h3>
 <ul><li>Fixed <code><a href="reference/extract_drugs_erphaf.html">extract_drugs_erphaf()</a></code> bug when no drug_filter is specified</li>
 <li>Fixed <code><a href="reference/extract_stays_mcob.html">extract_stays_mcob()</a></code> to allow null diagnostic filters</li>
 <li>Added validation to ensure <code>output_table_name</code> is in uppercase (#89)</li>

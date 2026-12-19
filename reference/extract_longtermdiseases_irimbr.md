@@ -81,9 +81,7 @@ extract_longtermdiseases_irimbr(
 ## Value
 
 Retourne une lazy table contenant les les ALDs actives sur la période.
-Si output_table_name est fourni, sauvegarde les résultats dans la table
-spécifiée dans Oracle et retourne NULL de manière invisible. Dans les
-deux cas les colonnes de la table de sortie sont :
+Les colonnes de la table de sortie sont :
 
 - BEN_NIR_PSA : Colonne présente uniquement si les identifiants patients
   (`patients_ids_filter`) ne sont pas fournis. Identifiant SNDS, ausi

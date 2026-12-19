@@ -6,13 +6,7 @@ details.
 ## Usage
 
 ``` r
-retrieve_psa(
-  ben_table_name,
-  start_key,
-  check_arc_table = TRUE,
-  output_table_name = NULL,
-  conn = NULL
-)
+retrieve_psa(ben_table_name, start_key, check_arc_table = TRUE, conn = NULL)
 ```
 
 ## Arguments
@@ -34,12 +28,6 @@ retrieve_psa(
   Logical Optionnel. Si TRUE (par défaut), les tables `IR_BEN_R_ARC`
   sont également consultées pour la recherche des `BEN_IDT_ANO` et des
   critères de sélection.
-
-- output_table_name:
-
-  Character Optionnel. Si fourni, les résultats seront sauvegardés dans
-  une table portant ce nom dans Oracle. Sinon la table en sortie est
-  retournée sous la forme d'un data.frame(/tibble).
 
 - conn:
 
