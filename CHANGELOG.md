@@ -14,7 +14,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Fixed
 
-- Codes passed to `LIKE` filters are quoted: a `'` in a code no longer breaks the SQL. Numeric codes (`cip13_cod_filter`, `ald_numbers`) are checked.
+- Codes passed to `LIKE` filters are quoted: a `'` in a code no longer breaks the SQL.
 - `extract_drugs_erphaf()` with `patients_ids_filter` no longer fails when dplyr is not attached.
 
 ## [0.3.1] - 2026-09-04

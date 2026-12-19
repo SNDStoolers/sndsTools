@@ -183,7 +183,6 @@ extract_drugs_erphaf <- function(
   }
 
   if (!is.null(cip13_cod_filter)) {
-    check_numeric_codes(cip13_cod_filter, "cip13_cod_filter")
     cip13_conditions <- glue::glue(
       "PHA_CIP_C13 IN ({paste(cip13_cod_filter, collapse = ',')})"
     )

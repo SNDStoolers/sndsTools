@@ -343,15 +343,3 @@ sql_starts_with <- function(col, codes) {
   patterns <- DBI::dbQuoteString(DBI::ANSI(), paste0(codes, "%"))
   as.character(glue::glue("{col} LIKE {patterns}"))
 }
-
-#' Vérifie que des codes sont numériques avant de les insérer dans du SQL.
-#' @param codes Vector. Codes à vérifier.
-#' @param arg Character. Nom de l'argument, pour le message d'erreur.
-#' @return `codes`, de manière invisible.
-#' @noRd
-check_numeric_codes <- function(codes, arg) {
-  if (!all(grepl("^[0-9]+$", as.character(codes)))) {
-    stop(glue::glue("`{arg}` ne doit contenir que des chiffres."))
-  }
-  invisible(codes)
-}

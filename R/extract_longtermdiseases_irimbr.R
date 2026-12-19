@@ -145,7 +145,6 @@ extract_longtermdiseases_irimbr <- function(
     )
   }
   if (!is.null(ald_numbers)) {
-    check_numeric_codes(ald_numbers, "ald_numbers")
     codes_conditions <- c(
       codes_conditions,
       glue::glue("IMB_ALD_NUM IN ({paste(ald_numbers, collapse = ',')})")
