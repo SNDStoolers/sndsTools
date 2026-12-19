@@ -23,8 +23,6 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Fixed
 
-- Codes passed to `LIKE` filters are quoted: a `'` in a code no longer
-  breaks the SQL.
 - [`extract_drugs_erphaf()`](https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erphaf.md)
   with `patients_ids_filter` no longer fails when dplyr is not attached.
 
