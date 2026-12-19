@@ -151,23 +151,23 @@ extract_drugs_erphaf <- function(
   }
 
   if (!is.null(atc_cod_starts_with_filter)) {
-    print(
+    logger::log_info(
       glue::glue(
         "Extracting drug dispenses with ATC codes starting with {paste(atc_cod_starts_with_filter, collapse = ' or ')}" # nolint
       )
     )
   } else {
-    print(glue::glue("Extracting drug dispenses for all ATC codes"))
+    logger::log_info("Extracting drug dispenses for all ATC codes")
   }
 
   if (!is.null(cip13_cod_filter)) {
-    print(
+    logger::log_info(
       glue::glue(
         "Extracting drug dispenses with CIP13 codes {paste(cip13_cod_filter, collapse = ' or ')}" # nolint
       )
     )
   } else {
-    print(glue::glue("Extracting drug dispenses for all CIP13 codes"))
+    logger::log_info("Extracting drug dispenses for all CIP13 codes")
   }
 
   # save the IR_PHA_R table in oracle for further filtering
@@ -365,7 +365,7 @@ extract_drugs_erphaf <- function(
         by = c("BEN_NIR_PSA", "BEN_RNG_GEM")
       ) |>
       dplyr::select(BEN_IDT_ANO, dplyr::all_of(cols_to_select)) |>
-      distinct()
+      dplyr::distinct()
   }
 
   result

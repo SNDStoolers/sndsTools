@@ -129,13 +129,13 @@ extract_consultations_erprsf <- function(
   first_non_archived_year <- get_first_non_archived_year(conn)
 
   if (!is.null(pse_spe_filter)) {
-    print(
+    logger::log_info(
       glue::glue(
         "Extracting consultations with speciality codes {paste(pse_spe_filter, collapse = ' or ')}" # nolint
       )
     )
   } else {
-    print(glue::glue("Extracting consultations from all specialties codes..."))
+    logger::log_info("Extracting consultations from all specialties codes...")
   }
 
   dis_dtd_condition <- glue::glue(

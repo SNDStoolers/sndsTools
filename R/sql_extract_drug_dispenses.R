@@ -180,7 +180,7 @@ WHERE (
       lubridate::add_with_rollback(months(1)) |>
       lubridate::floor_date("months")
     query <- glue::glue(sql_drug_query)
-    print(glue::glue("-flux: {dis_dtd_start} to {dis_dtd_end}"))
+    logger::log_info(glue::glue("-flux: {dis_dtd_start} to {dis_dtd_end}"))
     if (i == 1) {
       DBI::dbExecute(
         conn,

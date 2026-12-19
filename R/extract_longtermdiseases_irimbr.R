@@ -44,10 +44,8 @@
 #' @param sup_columns character vector (Optionnel). Colonnes supplémentaires à
 #'   inclure dans le résultat. Défaut à `NULL`.
 #' @return Retourne une lazy table contenant les
-#'   les ALDs actives sur la période. Si output_table_name est fourni,
-#'   sauvegarde les résultats dans la table spécifiée dans Oracle et
-#'   retourne NULL de manière invisible. Dans les deux cas les colonnes
-#'   de la table de sortie sont :
+#'   les ALDs actives sur la période. Les colonnes de la table de sortie
+#'   sont :
 #'   - BEN_NIR_PSA : Colonne présente uniquement si les identifiants
 #'   patients (`patients_ids_filter`) ne sont pas fournis. Identifiant SNDS,
 #'   ausi appelé pseudo-NIR.
@@ -120,19 +118,19 @@ extract_longtermdiseases_irimbr <- function(
   formatted_end_date <- format(end_date, "%Y-%m-%d")
 
   if (!is.null(icd_cod_starts_with)) {
-    print(glue::glue(
+    logger::log_info(glue::glue(
       "Extracting LTD status for ICD 10 codes starting \
     with {paste(icd_cod_starts_with, collapse = ' or ')}..."
     ))
   }
   if (!is.null(ald_numbers)) {
-    print(glue::glue(
+    logger::log_info(glue::glue(
       "Extracting LTD status for ALD numbers \
     {paste(ald_numbers, collapse = ',')}..."
     ))
   }
   if (is.null(icd_cod_starts_with) && is.null(ald_numbers)) {
-    print(glue::glue("Extracting LTD status for all ICD 10 codes..."))
+    logger::log_info("Extracting LTD status for all ICD 10 codes...")
   }
 
   codes_conditions <- list()

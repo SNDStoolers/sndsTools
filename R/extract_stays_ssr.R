@@ -133,9 +133,7 @@ build_ssr_da_conditions <- function(cim10_codes = NULL) {
 #'   inclure dans le résultat. Défaut à `NULL`.
 #'
 #' @return Retourne une lazy table contenant les séjours de soins de réadaptation.
-#'   les séjours de soins de réadaptation. Si `output_table_name` est fourni, sauvegarde les
-#'   résultats dans la table spécifiée dans Oracle et retourne `NULL` de manière
-#'   invisible. Les colonnes sont les
+#'   Les colonnes sont les
 #' suivantes :
 #- `BEN_IDT_ANO` : Identifiant bénéficiaire anonymisé (présent
 #'   uniquement si `patients_ids_filter` est renseigné ; remplace

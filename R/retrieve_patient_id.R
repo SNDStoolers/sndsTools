@@ -11,9 +11,6 @@
 #' @param check_arc_table Logical Optionnel. Si TRUE (par défaut), les tables
 #' `IR_BEN_R_ARC` sont également consultées pour la recherche des
 #' `BEN_IDT_ANO` et des critères de sélection.
-#' @param output_table_name Character Optionnel. Si fourni, les résultats seront
-#' sauvegardés dans une table portant ce nom dans Oracle. Sinon la table en
-#' sortie est retournée sous la forme d'un data.frame(/tibble).
 #' @param conn DBI connection Optionnel Une connexion à la base de données
 #' Oracle. Si non fournie, une connexion est établie par défaut.
 #' @export
@@ -22,22 +19,17 @@ retrieve_psa <- function(
   ben_table_name,
   start_key,
   check_arc_table = TRUE,
-  output_table_name = NULL,
   conn = NULL
 ) {
   # Check if a connection is provided
-  connection_opened <- FALSE
-  save_result_as_oracle_table <- !is.null(output_table_name)
   if (is.null(conn)) {
     conn <- connect_oracle()
-    connection_opened <- TRUE
   }
 
   # Check if the input arguments are of the correct type
   stopifnot(
     is.logical(check_arc_table),
-    is.character(ben_table_name),
-    is.character(output_table_name) | is.null(output_table_name)
+    is.character(ben_table_name)
   )
 
   # Retrieve ben_table_name column names
@@ -131,18 +123,6 @@ retrieve_psa <- function(
   # )
   # nolint end
 
-  # Handle output: Return or save the table
-  if (save_result_as_oracle_table) {
-    full_query <- result |> dbplyr::sql_render()
-    DBI::dbExecute(
-      conn,
-      glue::glue("CREATE TABLE {output_table_name} AS {full_query}")
-    )
-    result <- invisible(NULL)
-    message(glue::glue("Results saved to table {output_table_name} in Oracle."))
-    # cleaning
-    if (connection_opened) DBI::dbDisconnect(conn)
-  }
   result
 }
 
@@ -178,21 +158,14 @@ retrieve_psa <- function(
 #' @param check_arc_table Logical Optionnel. Si TRUE (par défaut), les tables
 #' `IR_BEN_R_ARC` sont également consultées pour la recherche des
 #' `BEN_IDT_ANO` et des critères de sélection.
-#' @param output_table_name Character Optionnel. Si fourni, les résultats seront
-#' sauvegardés dans une table portant ce nom dans Oracle. Sinon la table en
-#' sortie est retournée sous la forme d'un data.frame lazy.
 #' @param conn DBI connection Optionnel Une connexion à la base de données
 #' Oracle. Si non fournie, une connexion est établie par défaut.
 #' @return A partir d'une table avec `BEN_IDT_ANO`, la fonction retournera
 #' l'ensemble des `BEN_NIR_PSA` + `BEN_RNG_GEM` associés au `BEN_IDT_ANO`
 #' dans une table dédoublonnée.
 #' La table en sortie est une copie de(s) référentiel(s) `IR_BEN_R`
-#' (et `IR_BEN_R_ARC`) relatifs aux `BEN_IDT_ANO` impliqués et enregistrée
-#' sous Oracle ou retournée sous la forme d'un data.frame lazy.
-#' Si output_table_name est `NULL`, retourne un data.frame lazy.
-#' Si output_table_name est fourni, sauvegarde les résultats dans la table
-#' spécifiée dans Oracle et retourne `NULL` de manière invisible.
-#' Dans les deux cas les colonnes de la table de sortie sont celles
+#' (et `IR_BEN_R_ARC`) relatifs aux `BEN_IDT_ANO` impliqués, retournée sous
+#' la forme d'une lazy table. Les colonnes de la table de sortie sont celles
 #' des tables `IR_BEN_R` et `IR_BEN_R_ARC` auxquelles sont ajoutées les
 #' variables binaires:
 #'   - `psa_w_multiple_idt_or_nir` (Logical): permet de vérifier que
@@ -231,12 +204,6 @@ retrieve_psa <- function(
 #'
 #' # Récupération de la table en format tibble
 #' retrieve_all_psa_from_idt(conn = conn, ben_table_name = "IDT_SAMP_1")
-#' # Récupération et enregistrement de la table dans Oracle
-#' retrieve_all_psa_from_idt(
-#'   conn = conn,
-#'   ben_table_name = "IDT_SAMP_1",
-#'   output_table_name = "TEST_SAVE_ORACLE"
-#' )
 #' # Récupération de la table sans considérer la table de référentiel archivée
 #' retrieve_all_psa_from_idt(
 #'   conn = conn,
@@ -250,7 +217,6 @@ retrieve_psa <- function(
 retrieve_all_psa_from_idt <- function(
   ben_table_name,
   check_arc_table = TRUE,
-  output_table_name = NULL,
   conn = NULL
 ) {
   start_key <- "BEN_IDT_ANO"
@@ -258,7 +224,6 @@ retrieve_all_psa_from_idt <- function(
     ben_table_name = ben_table_name,
     start_key = start_key,
     check_arc_table = check_arc_table,
-    output_table_name = output_table_name,
     conn = conn
   )
 }
@@ -295,21 +260,14 @@ retrieve_all_psa_from_idt <- function(
 #' @param check_arc_table Logical Optionnel. Si TRUE (par défaut), les tables
 #' `IR_BEN_R_ARC` sont également consultées pour la recherche des
 #' `BEN_IDT_ANO` et des critères de sélection.
-#' @param output_table_name Character Optionnel. Si fourni, les résultats seront
-#' sauvegardés dans une table portant ce nom dans Oracle. Sinon la table en
-#' sortie est retournée sous la forme d'un data.frame oracle lazy.
 #' @param conn DBI connection Optionnel Une connexion à la base de données
 #' Oracle. Si non fournie, une connexion est établie par défaut.
 #' @return A partir d'une table avec `BEN_IDT_ANO`, la fonction retournera
 #' l'ensemble des `BEN_NIR_PSA` + `BEN_RNG_GEM` associés au `BEN_IDT_ANO`
 #' dans une table dédoublonnée.
 #' La table en sortie est une copie de(s) référentiel(s) `IR_BEN_R`
-#' (et `IR_BEN_R_ARC`) relatifs aux `BEN_IDT_ANO` impliqués et enregistrée
-#' sous Oracle ou retournée sous la forme d'un data.frame lazy.
-#' Si output_table_name est `NULL`, retourne un data.frame lazy.
-#' Si output_table_name est fourni, sauvegarde les résultats dans la table
-#' spécifiée dans Oracle et retourne `NULL` de manière invisible.
-#' Dans les deux cas les colonnes de la table de sortie sont celles
+#' (et `IR_BEN_R_ARC`) relatifs aux `BEN_IDT_ANO` impliqués, retournée sous
+#' la forme d'une lazy table. Les colonnes de la table de sortie sont celles
 #' des tables `IR_BEN_R` et `IR_BEN_R_ARC` auxquelles sont ajoutées les
 #' variables binaires:
 #'   - `psa_w_multiple_idt_or_nir` (Logical): permet de vérifier que
@@ -346,12 +304,6 @@ retrieve_all_psa_from_idt <- function(
 #' dbWriteTable(conn, "PSA_SAMP_2", psa_sample_2, overwrite = TRUE)
 #' # Récupération de la table en format tibble
 #' retrieve_all_psa_from_psa(conn = conn, ben_table_name = "PSA_SAMP_2")
-#' # Récupération et enregistrement de la table dans Oracle
-#' retrieve_all_psa_from_psa(
-#'   ben_table_name = "PSA_SAMP_2",
-#'   output_table_name = "TEST_SAVE_ORACLE",
-#'   conn = conn,
-#' )
 #' # Récupération de la table sans considérer la table de référentiel archivée
 #' retrieve_all_psa_from_psa(
 #'   ben_table_name = "PSA_SAMP_2",
@@ -365,7 +317,6 @@ retrieve_all_psa_from_idt <- function(
 retrieve_all_psa_from_psa <- function(
   ben_table_name,
   check_arc_table = TRUE,
-  output_table_name = NULL,
   conn = NULL
 ) {
   start_key <- "BEN_NIR_PSA"
@@ -373,7 +324,6 @@ retrieve_all_psa_from_psa <- function(
     ben_table_name = ben_table_name,
     start_key = start_key,
     check_arc_table = check_arc_table,
-    output_table_name = output_table_name,
     conn = conn
   )
 }

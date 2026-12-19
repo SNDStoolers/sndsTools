@@ -168,7 +168,6 @@ DBI::dbWriteTable(conn, "TMP_PATIENTS_AVC_PSA", patients_psa_avc, overwrite = TR
 patients_identifiants_avc <- retrieve_all_psa_from_psa(
   ben_table_name = "TMP_PATIENTS_AVC_PSA",
   conn = conn,
-  output_table_name = NULL, # Retourner data.frame
   check_arc_table = FALSE # Pas de recherche dans la table d'identifiant archivée,
 ) |> collect()
 

@@ -110,10 +110,8 @@ snds_codes <- function() {
 #' @param sup_columns Vecteur de noms de colonnes (Optionnel).
 #' Ajoute ces colonnes à la table créée. Défaut à `NULL`.
 #'
-#' @return Si `output_table_name` est `NULL`, retourne une lazy table contenant
-#' les consultations. Si `output_table_name` est fourni, sauvegarde les
-#' résultats dans la table spécifiée dans Oracle et retourne le nom de la table.
-#' Dans les deux cas les colonnes de la table de sortie sont :
+#' @return Retourne une lazy table contenant les consultations. Les colonnes
+#' de la table de sortie sont :
 #'   - Toutes les colonnes standard de [`extract_consultations_erprsf()`]
 #'   - `RGO_ASU_NAT` : Nature d'assurance
 #'   - `EXE_SOI_DTF` : Date de fin de soins
