@@ -103,7 +103,9 @@ issues de <code>DA_PRA_R</code> gardent leur nom (valeurs de la première photo)
     <h2 id="details">Details<a class="anchor" aria-label="anchor" href="#details"></a></h2>
     <p>La clé d'un couple est le triplet (<code>PFS_PFS_NUM</code>, <code>IPP_SEX_COD</code>,
 <code>IPP_ANN_NAI</code>) : le numéro de cabinet seul peut être réattribué, le sexe et
-l'année de naissance sont vides pour les officines.</p>
+l'année de naissance sont vides pour les officines.
+Voir <a href="https://documentation-snds.health-data-hub.fr/snds/fiches/numero_professionel_sante.html#similitudes-et-differences-avec-le-rpps-et-adeli" class="external-link">la fiche sur le numéro de professionnel de santé</a>
+de la documentation du SNDS.</p>
 <p>Les attributs sont ceux de la première photo de la clé. Les bornes
 temporelles sont calculées sur toutes les photos :</p><ul><li><p><code>first_seen</code> / <code>last_seen</code> : premier / dernier mois observé.</p></li>
 <li><p><code>end_date</code> : dernier mois observé hors cessation (<code>EXC_EXC_NAT</code> = 07).

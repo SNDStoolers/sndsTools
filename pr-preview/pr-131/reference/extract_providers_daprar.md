@@ -62,7 +62,10 @@ Colonnes calculées :
 
 La clé d'un couple est le triplet (`PFS_PFS_NUM`, `IPP_SEX_COD`,
 `IPP_ANN_NAI`) : le numéro de cabinet seul peut être réattribué, le sexe
-et l'année de naissance sont vides pour les officines.
+et l'année de naissance sont vides pour les officines. Voir [la fiche
+sur le numéro de professionnel de
+santé](https://documentation-snds.health-data-hub.fr/snds/fiches/numero_professionel_sante.html#similitudes-et-differences-avec-le-rpps-et-adeli)
+de la documentation du SNDS.
 
 Les attributs sont ceux de la première photo de la clé. Les bornes
 temporelles sont calculées sur toutes les photos :
