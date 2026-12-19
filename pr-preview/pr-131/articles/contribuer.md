@@ -115,7 +115,9 @@ Dans cet ordre de priorité :
   ((`BEN_NIR_PSA`, `BEN_RNG_GEM`) ou `NIR_ANO_17` et/ou `BEN_IDT_ANO`),
   une date de début `EXE_SOI_DTD`, éventuellement une date de fin, et
   une colonne par filtre utilisé. Les variables sont nommées en
-  snake_case.
+  snake_case. Les colonnes reprises d’une table source gardent leur nom
+  SNDS en majuscules (ex. `PFS_PFS_NUM`) ; les colonnes calculées sont
+  en minuscules.
 
 ### Autres conventions
 

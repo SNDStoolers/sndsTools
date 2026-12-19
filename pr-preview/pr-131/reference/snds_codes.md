@@ -18,6 +18,6 @@ Other extract:
 [`extract_drugs_erucdf()`](https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erucdf.md),
 [`extract_ij_erprsf()`](https://sndstoolers.github.io/sndsTools/reference/extract_ij_erprsf.md),
 [`extract_longtermdiseases_irimbr()`](https://sndstoolers.github.io/sndsTools/reference/extract_longtermdiseases_irimbr.md),
-[`extract_provider()`](https://sndstoolers.github.io/sndsTools/reference/extract_provider.md),
+[`extract_providers_daprar()`](https://sndstoolers.github.io/sndsTools/reference/extract_providers_daprar.md),
 [`extract_stays_mcob()`](https://sndstoolers.github.io/sndsTools/reference/extract_stays_mcob.md),
 [`extract_stays_ssr()`](https://sndstoolers.github.io/sndsTools/reference/extract_stays_ssr.md)

@@ -197,8 +197,10 @@ dans la base de données Oracle et retourne NULL.</p></li>
 ((<code>BEN_NIR_PSA</code>, <code>BEN_RNG_GEM</code>) ou
 <code>NIR_ANO_17</code> et/ou <code>BEN_IDT_ANO</code>), une date de
 début <code>EXE_SOI_DTD</code>, éventuellement une date de fin, et une
-colonne par filtre utilisé. Les variables sont nommées en
-snake_case.</p></li>
+colonne par filtre utilisé. Les variables sont nommées en snake_case.
+Les colonnes reprises d’une table source gardent leur nom SNDS en
+majuscules (ex. <code>PFS_PFS_NUM</code>) ; les colonnes calculées sont
+en minuscules.</p></li>
 </ul>
 </div>
 <div class="section level3">

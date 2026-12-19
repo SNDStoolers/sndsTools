@@ -46,7 +46,8 @@
       <small class="dont-index">Source: <a href="https://github.com/SNDStoolers/sndsTools/tree/main/AGENTS.md" class="external-link"><code>AGENTS.md</code></a></small>
     </div>
 
-<ul><li>When writing something intended for human consumption, (comment, commit message, reply to prompt) use as few words as possible. Pick every word meticulously to reduce the volume to a strict minimum. Be down to the point. Less is more.</li>
+<ul><li>Follow the package conventions in <code>vignettes/contribuer.Rmd</code> (sections “API” and “Processus d’acceptation des pull requests”): function names <code>verb_concept_table</code> (e.g. <code>extract_consultations_erprsf</code>), parameter order, <code>_filter</code> suffix, <code>sup_columns</code>, output columns keeping SNDS source names in capitals, code comments in English and user docs in French, tidyverse style with <code>|&gt;</code>.</li>
+<li>When writing something intended for human consumption, (comment, commit message, reply to prompt) use as few words as possible. Pick every word meticulously to reduce the volume to a strict minimum. Be down to the point. Less is more.</li>
 <li>Avoid superlatives and praise. Stop telling me I am absolutely right. Give me the cold hard truth.</li>
 <li>Avoid magic numbers and strings by extracting recurring or meaningful values into descriptive constants (const) or enums. Keep self-explanatory, one-off values inline to avoid clutter. If a value comes from a spec (e.g. HTTP 200 OK), use a constant regardless.</li>
 <li>Reduce code indentation. Avoid Arrow Anti-Pattern. Leverage early return and continue.</li>

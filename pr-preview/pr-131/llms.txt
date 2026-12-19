@@ -122,7 +122,7 @@ SNDS.
   : Extraction des indemnités journalières sans retraitement (brutes)
 - [`extract_longtermdiseases_irimbr()`](https://sndstoolers.github.io/sndsTools/reference/extract_longtermdiseases_irimbr.md)
   : Extraction des Affections Longue Durée (ALD)
-- [`extract_provider()`](https://sndstoolers.github.io/sndsTools/reference/extract_provider.md)
+- [`extract_providers_daprar()`](https://sndstoolers.github.io/sndsTools/reference/extract_providers_daprar.md)
   : Extraction des professionnels de santé libéraux (DA_PRA_R).
 - [`extract_stays_mcob()`](https://sndstoolers.github.io/sndsTools/reference/extract_stays_mcob.md)
   : Extraction des diagnostics des séjours hospitaliers (MCO).

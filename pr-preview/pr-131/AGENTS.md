@@ -1,5 +1,11 @@
 # NA
 
+- Follow the package conventions in `vignettes/contribuer.Rmd` (sections
+  “API” and “Processus d’acceptation des pull requests”): function names
+  `verb_concept_table` (e.g. `extract_consultations_erprsf`), parameter
+  order, `_filter` suffix, `sup_columns`, output columns keeping SNDS
+  source names in capitals, code comments in English and user docs in
+  French, tidyverse style with `|>`.
 - When writing something intended for human consumption, (comment,
   commit message, reply to prompt) use as few words as possible. Pick
   every word meticulously to reduce the volume to a strict minimum. Be

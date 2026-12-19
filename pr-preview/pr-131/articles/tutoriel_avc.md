@@ -70,9 +70,9 @@ if (dir.exists("~/sasdata1")) {
     end_date = as.Date("2024-12-31")
   )
 }
-#> INFO [2026-12-19 20:27:54] Charge le package sndsTools.
+#> INFO [2026-12-19 20:38:24] Charge le package sndsTools.
 #> Variables d'environment TZ et ORA_SDTZ fixées à 'Europe/Paris.'
-#> INFO [2026-12-19 20:27:54] Connection to an existing database at: /home/runner/.cache/sndsTools/synthetic_snds_parquet
+#> INFO [2026-12-19 20:38:24] Connection to an existing database at: /home/runner/.cache/sndsTools/synthetic_snds_parquet
 # packages utiles pour l'analyse
 library(dplyr)
 library(lubridate)
@@ -125,7 +125,7 @@ extract_stays_mcob(
 #>  7  143041      16      16      15       3       2      10 6       5      
 #>  8  490232      20      20      18       1       1       2 6       2      
 #>  9  664182      21      21      20       2       2       3 6       5      
-#> 10  468916       9       9       7       2       1      14 6       8      
+#> 10  143041      16      16      15       3       2      10 6       5      
 #> # ℹ more rows
 #> # ℹ 16 more variables: SOR_MOD <chr>, SOR_DES <chr>, DGN_PAL <chr>,
 #> #   DGN_REL <chr>, GRG_GHM <chr>, BDI_DEP <chr>, BDI_COD <chr>, COD_SEX <chr>,
@@ -322,7 +322,7 @@ kable(ald_avc_head)
 | 87 | 10086 | 1 | 12 | 2023-03-05 | 2025-12-14 | 02 | I25 |
 | 43 | 10042 | 1 | 5 | 2023-07-28 | 2024-04-25 | 01 | I50 |
 | 95 | 10094 | 1 | 8 | 2023-05-01 | 2026-02-08 | 03 | I13 |
-| 87 | 10086 | 1 | 8 | 2023-06-07 | 2025-10-05 | 01 | I21 |
+| 42 | 10041 | 1 | 1 | 2023-06-08 | 2026-01-23 | 01 | I20 |
 
 ``` r
 
@@ -340,8 +340,8 @@ kable(head(ald_resume, 5))
 |:------------|----:|------------:|
 | I70         |   2 |        25.0 |
 | I60         |   1 |        12.5 |
-| I25         |   1 |        12.5 |
 | I21         |   1 |        12.5 |
+| I25         |   1 |        12.5 |
 | I50         |   1 |        12.5 |
 
 ``` r
@@ -394,7 +394,7 @@ drugs_result <- extract_drugs_erphaf(
 )
 #> Extracting drug dispenses with ATC codes starting with N or C
 #> Extracting drug dispenses for all CIP13 codes
-#> INFO [2026-12-19 20:27:58] Filtre codes médicaments :
+#> INFO [2026-12-19 20:38:30] Filtre codes médicaments :
 #> (PHA_ATC_CLA LIKE 'N%' OR PHA_ATC_CLA LIKE 'C%')
 
 # Récupérer un aperçu des délivrances
@@ -427,8 +427,8 @@ kable(head(drugs_par_atc, 5))
 | PHA_ATC_CLA |   n | pourcentage |
 |:------------|----:|------------:|
 | C09AA02     |   9 |        25.0 |
-| C08CA01     |   6 |        16.7 |
 | C02AC01     |   6 |        16.7 |
+| C08CA01     |   6 |        16.7 |
 | C03AA03     |   6 |        16.7 |
 | C07AB07     |   4 |        11.1 |
 
