@@ -17,7 +17,7 @@
 #' }
 #' @keywords internal
 build_death_cim_conditions <- function(col_name, diagnosis_codes) {
-  starts_with_conditions <- sql_starts_with(col_name, diagnosis_codes)
+  starts_with_conditions <- glue::glue("{col_name} LIKE '{diagnosis_codes}%'")
   paste(starts_with_conditions, collapse = " OR ")
 }
 

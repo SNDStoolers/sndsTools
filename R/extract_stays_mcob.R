@@ -21,9 +21,9 @@
 #' }
 #' @keywords internal
 build_dp_dr_conditions <- function(cim10_codes = NULL, include_dr = FALSE) {
-  starts_with_conditions <- sql_starts_with("DGN_PAL", cim10_codes)
+  starts_with_conditions <- glue::glue("DGN_PAL LIKE '{cim10_codes}%'")
   if (include_dr) {
-    starts_with_conditions_dr <- sql_starts_with("DGN_REL", cim10_codes)
+    starts_with_conditions_dr <- glue::glue("DGN_REL LIKE '{cim10_codes}%'")
     starts_with_conditions <- c(
       starts_with_conditions,
       starts_with_conditions_dr
@@ -47,7 +47,7 @@ build_dp_dr_conditions <- function(cim10_codes = NULL, include_dr = FALSE) {
 #' }
 #' @keywords internal
 build_da_conditions <- function(cim10_codes = NULL) {
-  starts_with_conditions_da <- sql_starts_with("ASS_DGN", cim10_codes)
+  starts_with_conditions_da <- glue::glue("ASS_DGN LIKE '{cim10_codes}%'")
   collapsed_conditions <- paste(starts_with_conditions_da, collapse = " OR ")
   collapsed_conditions
 }

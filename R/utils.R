@@ -332,14 +332,3 @@ write_oracle_table_by_batch <- function(
       }
     })
 }
-
-#' Conditions SQL `LIKE 'code%'`, une par code, chaînes échappées.
-#' @param col Character. Nom de la colonne.
-#' @param codes Character vector. Préfixes recherchés.
-#' @return Character vector. Une condition par code.
-#' @noRd
-sql_starts_with <- function(col, codes) {
-  # ANSI quoting doubles quotes: "I6'" -> 'I6''%', valid in Oracle and DuckDB
-  patterns <- DBI::dbQuoteString(DBI::ANSI(), paste0(codes, "%"))
-  as.character(glue::glue("{col} LIKE {patterns}"))
-}

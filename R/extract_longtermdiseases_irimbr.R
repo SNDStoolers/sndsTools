@@ -135,9 +135,9 @@ extract_longtermdiseases_irimbr <- function(
 
   codes_conditions <- list()
   if (!is.null(icd_cod_starts_with)) {
-    starts_with_conditions <- sql_starts_with(
-      "MED_MTF_COD",
-      icd_cod_starts_with
+    starts_with_conditions <- sapply(
+      icd_cod_starts_with,
+      function(code) glue::glue("MED_MTF_COD LIKE '{code}%'")
     )
     codes_conditions <- c(
       codes_conditions,

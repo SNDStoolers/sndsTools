@@ -174,9 +174,12 @@ extract_drugs_erphaf <- function(
   ir_pha_r <- tbl_oracle(conn, "IR_PHA_R")
 
   if (!is.null(atc_cod_starts_with_filter)) {
-    starts_with_conditions <- sql_starts_with(
-      "PHA_ATC_CLA",
-      atc_cod_starts_with_filter
+    starts_with_conditions <- vapply(
+      atc_cod_starts_with_filter,
+      function(code) {
+        glue::glue("PHA_ATC_CLA LIKE '{code}%'")
+      },
+      character(1)
     )
     atc_conditions <- paste(starts_with_conditions, collapse = " OR ")
     atc_conditions <- glue::glue("({atc_conditions})")

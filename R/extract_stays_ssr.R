@@ -21,10 +21,10 @@
 #' @keywords internal
 build_ssr_dp_conditions <- function(cim10_codes = NULL, index_year = NULL) {
   # Affection étiologique
-  starts_with_conditions_e <- sql_starts_with("ETL_AFF", cim10_codes)
+  starts_with_conditions_e <- glue::glue("ETL_AFF LIKE '{cim10_codes}%'")
 
   # Manifestation morbide principale
-  starts_with_conditions_mp <- sql_starts_with("MOR_PRP", cim10_codes)
+  starts_with_conditions_mp <- glue::glue("MOR_PRP LIKE '{cim10_codes}%'")
 
   starts_with_conditions <- c(
     starts_with_conditions_e,
@@ -33,7 +33,7 @@ build_ssr_dp_conditions <- function(cim10_codes = NULL, index_year = NULL) {
 
   if (index_year < 2023) {
     # Finalité principale de prise en charge
-    starts_with_conditions_fp <- sql_starts_with("FP_PEC", cim10_codes)
+    starts_with_conditions_fp <- glue::glue("FP_PEC LIKE '{cim10_codes}%'")
 
     starts_with_conditions <- c(
       starts_with_conditions_e,
@@ -62,7 +62,7 @@ build_ssr_dp_conditions <- function(cim10_codes = NULL, index_year = NULL) {
 #' @keywords internal
 
 build_ssr_da_conditions <- function(cim10_codes = NULL) {
-  starts_with_conditions_da <- sql_starts_with("DGN_COD", cim10_codes)
+  starts_with_conditions_da <- glue::glue("DGN_COD LIKE '{cim10_codes}%'")
   collapsed_conditions <- paste(starts_with_conditions_da, collapse = " OR ")
   collapsed_conditions
 }
