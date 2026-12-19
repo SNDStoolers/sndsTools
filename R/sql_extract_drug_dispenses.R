@@ -54,17 +54,15 @@ sql_extract_drugs_erphaf <- function(
   ir_pha_r <- tbl_oracle(conn, "IR_PHA_R")
 
   if (!is.null(atc_cod_starts_with_filter)) {
-    starts_with_conditions <- vapply(
-      atc_cod_starts_with_filter,
-      function(code) {
-        glue::glue("PHA_ATC_CLA LIKE '{code}%'")
-      },
-      character(1)
+    starts_with_conditions <- sql_starts_with(
+      "PHA_ATC_CLA",
+      atc_cod_starts_with_filter
     )
     atc_conditions <- paste(starts_with_conditions, collapse = " OR ")
     atc_conditions <- glue::glue("({atc_conditions})")
   }
   if (!is.null(cip13_cod_filter)) {
+    check_numeric_codes(cip13_cod_filter, "cip13_cod_filter")
     cip13_conditions <- glue::glue(
       "PHA_CIP_C13 IN ({paste(cip13_cod_filter, collapse = ',')})"
     )
@@ -180,7 +178,7 @@ WHERE (
       lubridate::add_with_rollback(months(1)) |>
       lubridate::floor_date("months")
     query <- glue::glue(sql_drug_query)
-    print(glue::glue("-flux: {dis_dtd_start} to {dis_dtd_end}"))
+    logger::log_info(glue::glue("-flux: {dis_dtd_start} to {dis_dtd_end}"))
     if (i == 1) {
       DBI::dbExecute(
         conn,

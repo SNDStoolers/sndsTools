@@ -60,3 +60,33 @@ test_that("extract_longtermdiseases_irimbr works", {
     expected_irimbr
   )
 })
+
+test_that("a quote in a code does not break the SQL", {
+  conn <- connect_synthetic_snds()
+  on.exit(DBI::dbDisconnect(conn, shutdown = TRUE), add = TRUE)
+
+  ald <- extract_longtermdiseases_irimbr(
+    start_date = as.Date("2019-01-01"),
+    end_date = as.Date("2019-12-31"),
+    icd_cod_starts_with = c("I6'"),
+    conn = conn
+  ) |>
+    dplyr::collect()
+
+  expect_equal(nrow(ald), 0)
+})
+
+test_that("non numeric ALD numbers are rejected", {
+  conn <- connect_synthetic_snds()
+  on.exit(DBI::dbDisconnect(conn, shutdown = TRUE), add = TRUE)
+
+  expect_error(
+    extract_longtermdiseases_irimbr(
+      start_date = as.Date("2019-01-01"),
+      end_date = as.Date("2019-12-31"),
+      ald_numbers = "1) OR (1=1",
+      conn = conn
+    ),
+    "ald_numbers"
+  )
+})

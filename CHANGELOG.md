@@ -5,6 +5,18 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+## [Unreleased]
+
+### Changed
+
+- **MAJOR** Removed `output_table_name` from `retrieve_psa()`, `retrieve_all_psa_from_idt()` and `retrieve_all_psa_from_psa()`: they return a lazy table. Use `create_table_from_query()` to save it in Oracle.
+- Messages use `logger` instead of `print()`.
+
+### Fixed
+
+- Codes passed to `LIKE` filters are quoted: a `'` in a code no longer breaks the SQL. Numeric codes (`cip13_cod_filter`, `ald_numbers`) are checked.
+- `extract_drugs_erphaf()` with `patients_ids_filter` no longer fails when dplyr is not attached.
+
 ## [0.3.1] - 2026-09-04
 Contributors : Matthieu Doutreligne, Thomas Soeiro, Victor Bret
 
