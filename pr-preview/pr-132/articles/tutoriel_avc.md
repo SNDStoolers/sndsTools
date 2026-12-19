@@ -70,9 +70,9 @@ if (dir.exists("~/sasdata1")) {
     end_date = as.Date("2024-12-31")
   )
 }
-#> INFO [2026-12-19 21:56:04] Charge le package sndsTools.
+#> INFO [2026-12-19 22:12:45] Charge le package sndsTools.
 #> Variables d'environment TZ et ORA_SDTZ fixées à 'Europe/Paris.'
-#> INFO [2026-12-19 21:56:04] Connection to an existing database at: /home/runner/.cache/sndsTools/synthetic_snds_parquet
+#> INFO [2026-12-19 22:12:45] Connection to an existing database at: /home/runner/.cache/sndsTools/synthetic_snds_parquet
 # packages utiles pour l'analyse
 library(dplyr)
 library(lubridate)
@@ -116,16 +116,16 @@ extract_stays_mcob(
 #> # Database: DuckDB 2.0.1 [unknown@Linux 7.0.0-1024-azure:R 4.6.2/:memory:]
 #>    ETA_NUM RSA_NUM SEJ_NUM SEJ_NBJ NBR_DGN NBR_RUM NBR_ACT ENT_MOD ENT_PRV
 #>      <int>   <int>   <int>   <int>   <int>   <int>   <int> <chr>   <chr>  
-#>  1  153240       7       7      14       2       2      18 7       5      
-#>  2  807015      12      12       8       2       1       0 6       1      
-#>  3  883006      23      23      17       2       2      11 6       2      
-#>  4  883006      23      23      17       2       2      11 6       2      
-#>  5  143041      16      16      15       3       2      10 6       5      
-#>  6  143041      16      16      15       3       2      10 6       5      
-#>  7  143041      16      16      15       3       2      10 6       5      
-#>  8  490232      20      20      18       1       1       2 6       2      
-#>  9  664182      21      21      20       2       2       3 6       5      
-#> 10  143041      16      16      15       3       2      10 6       5      
+#>  1  143041      16      16      15       3       2      10 6       5      
+#>  2  190076       3       3      10       3       2       6 7       6      
+#>  3  153240       7       7      14       2       2      18 7       5      
+#>  4  807015      12      12       8       2       1       0 6       1      
+#>  5  883006      23      23      17       2       2      11 6       2      
+#>  6  190076       3       3      10       3       2       6 7       6      
+#>  7  153240       7       7      14       2       2      18 7       5      
+#>  8  807015      12      12       8       2       1       0 6       1      
+#>  9  883006      23      23      17       2       2      11 6       2      
+#> 10  468916       9       9       7       2       1      14 6       8      
 #> # ℹ more rows
 #> # ℹ 16 more variables: SOR_MOD <chr>, SOR_DES <chr>, DGN_PAL <chr>,
 #> #   DGN_REL <chr>, GRG_GHM <chr>, BDI_DEP <chr>, BDI_COD <chr>, COD_SEX <chr>,
@@ -150,11 +150,11 @@ kable(sejours_avc_head)
 
 | ETA_NUM | RSA_NUM | SEJ_NUM | SEJ_NBJ | NBR_DGN | NBR_RUM | NBR_ACT | ENT_MOD | ENT_PRV | SOR_MOD | SOR_DES | DGN_PAL | DGN_REL | GRG_GHM | BDI_DEP | BDI_COD | COD_SEX | AGE_ANN | AGE_JOU | NIR_ANO_17 | EXE_SOI_DTD | EXE_SOI_DTF | DGN_PAL_UM | DGN_REL_UM | ASS_DGN |
 |---:|---:|---:|---:|---:|---:|---:|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|---:|---:|---:|:---|:---|:---|:---|:---|
-| 143041 | 16 | 16 | 15 | 3 | 2 | 10 | 6 | 5 | 6 | 1 | I63 | I48 | 06M50 | 13 | 16315 | 1 | 78 | 138 | 10071 | 2024-06-13 | 2024-06-28 | I10 | I12 | NA |
-| 468916 | 9 | 9 | 7 | 2 | 1 | 14 | 6 | 8 | 7 | 6 | I62 | I61 | 05K70 | 67 | 77373 | 1 | 83 | 199 | 10042 | 2024-11-26 | 2024-12-03 | I61 | NA | NA |
-| 490232 | 20 | 20 | 18 | 1 | 1 | 2 | 6 | 2 | 6 | 2 | I62 | I12 | 05M42 | 84 | 33760 | 1 | 73 | 310 | 10094 | 2024-08-31 | 2024-09-18 | I10 | NA | NA |
-| 664182 | 21 | 21 | 20 | 2 | 2 | 3 | 6 | 5 | 6 | 3 | I61 | I64 | 06C92 | 94 | 80289 | 1 | 34 | 188 | 10086 | 2024-01-06 | 2024-01-26 | I80 | NA | NA |
-| 190076 | 3 | 3 | 10 | 3 | 2 | 6 | 7 | 6 | 6 | 5 | I62 | NA | 05K76 | 94 | 81924 | 2 | 45 | 36 | 10050 | 2024-06-22 | 2024-07-02 | I25 | NA | NA |
+| 143041 | 16 | 16 | 15 | 3 | 2 | 10 | 6 | 5 | 6 | 1 | I63 | I48 | 06M50 | 13 | 16315 | 1 | 78 | 138 | 10071 | 2024-06-13 | 2024-06-28 | NA | NA | I62 |
+| 143041 | 16 | 16 | 15 | 3 | 2 | 10 | 6 | 5 | 6 | 1 | I63 | I48 | 06M50 | 13 | 16315 | 1 | 78 | 138 | 10071 | 2024-06-13 | 2024-06-28 | NA | NA | I64 |
+| 143041 | 16 | 16 | 15 | 3 | 2 | 10 | 6 | 5 | 6 | 1 | I63 | I48 | 06M50 | 13 | 16315 | 1 | 78 | 138 | 10071 | 2024-06-13 | 2024-06-28 | NA | NA | I48 |
+| 490232 | 20 | 20 | 18 | 1 | 1 | 2 | 6 | 2 | 6 | 2 | I62 | I12 | 05M42 | 84 | 33760 | 1 | 73 | 310 | 10094 | 2024-08-31 | 2024-09-18 | NA | NA | Z95 |
+| 664182 | 21 | 21 | 20 | 2 | 2 | 3 | 6 | 5 | 6 | 3 | I61 | I64 | 06C92 | 94 | 80289 | 1 | 34 | 188 | 10086 | 2024-01-06 | 2024-01-26 | NA | NA | E78 |
 
 ``` r
 
@@ -249,7 +249,7 @@ consultations_result <- extract_consultations_erprsf(
   dis_dtd_lag_months = 6, # Décalage standard 6 mois
   patients_ids_filter = patients_ids_filter
 )
-#> INFO [2026-12-19 21:56:09] Extracting consultations with speciality codes 32 or 10 or 47 or 3
+#> INFO [2026-12-19 22:12:49] Extracting consultations with speciality codes 32 or 10 or 47 or 3
 
 # Récupérer un aperçu des consultations
 consultations_avc_head <- consultations_result |>
@@ -304,7 +304,7 @@ ald_result <- extract_longtermdiseases_irimbr(
   excl_etm_nat = c("11", "12", "13"), # Exclure accidents travail/maladies pro
   patients_ids_filter = patients_ids_for_ald
 )
-#> INFO [2026-12-19 21:56:09] Extracting LTD status for all ICD 10 codes...
+#> INFO [2026-12-19 22:12:50] Extracting LTD status for all ICD 10 codes...
 
 # Récupérer un aperçu des ALD
 ald_avc_head <- ald_result |>
@@ -319,9 +319,9 @@ kable(ald_avc_head)
 |---:|---:|---:|---:|:---|:---|:---|:---|
 | 51 | 10050 | 1 | 8 | 2023-08-23 | 2024-01-26 | 02 | I70 |
 | 87 | 10086 | 1 | 12 | 2023-03-05 | 2025-12-14 | 02 | I25 |
-| 43 | 10042 | 1 | 5 | 2023-07-28 | 2024-04-25 | 01 | I50 |
-| 95 | 10094 | 1 | 8 | 2023-05-01 | 2026-02-08 | 03 | I13 |
-| 87 | 10086 | 1 | 8 | 2023-06-07 | 2025-10-05 | 01 | I21 |
+| 42 | 10041 | 1 | 1 | 2023-06-08 | 2026-01-23 | 01 | I20 |
+| 43 | 10042 | 1 | 8 | 2023-11-02 | 2026-03-27 | 01 | I60 |
+| 72 | 10071 | 1 | 12 | 2023-01-25 | 2024-04-24 | 02 | I70 |
 
 ``` r
 
@@ -391,9 +391,9 @@ drugs_result <- extract_drugs_erphaf(
   dis_dtd_lag_months = 6, # Décalage standard 6 mois
   sup_columns = NULL # Pas de colonnes supplémentaires
 )
-#> INFO [2026-12-19 21:56:09] Extracting drug dispenses with ATC codes starting with N or C
-#> INFO [2026-12-19 21:56:09] Extracting drug dispenses for all CIP13 codes
-#> INFO [2026-12-19 21:56:09] Filtre codes médicaments :
+#> INFO [2026-12-19 22:12:50] Extracting drug dispenses with ATC codes starting with N or C
+#> INFO [2026-12-19 22:12:50] Extracting drug dispenses for all CIP13 codes
+#> INFO [2026-12-19 22:12:50] Filtre codes médicaments :
 #> (PHA_ATC_CLA LIKE 'N%' OR PHA_ATC_CLA LIKE 'C%')
 
 # Récupérer un aperçu des délivrances
