@@ -10,6 +10,24 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 Contributors : Raphaël Fourchault, Matthieu Doutreligne
 
+### Changed
+
+- Removed `output_table_name` from
+  [`retrieve_psa()`](https://sndstoolers.github.io/sndsTools/reference/retrieve_psa.md),
+  [`retrieve_all_psa_from_idt()`](https://sndstoolers.github.io/sndsTools/reference/retrieve_all_psa_from_idt.md)
+  and
+  [`retrieve_all_psa_from_psa()`](https://sndstoolers.github.io/sndsTools/reference/retrieve_all_psa_from_psa.md):
+  they return a lazy table. Use
+  [`create_table_from_query()`](https://sndstoolers.github.io/sndsTools/reference/create_table_from_query.md)
+  to save it in Oracle.
+- Messages use `logger` instead of
+  [`print()`](https://rdrr.io/r/base/print.html).
+
+### Fixed
+
+- [`extract_drugs_erphaf()`](https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erphaf.md)
+  with `patients_ids_filter` no longer fails when dplyr is not attached.
+
 ### Added
 
 - Added
@@ -18,7 +36,11 @@ Contributors : Raphaël Fourchault, Matthieu Doutreligne
   `DA_PRA_R`, with first/last seen months and end of activity. Ported
   from `PROVIDER/provider.sas` of
   [easy_snds/etl_sas](https://gitlab.com/easy_snds/etl_sas) by Raphaël
-  Fourchault. (#131)
+  Fourchault. (#131). Changement par rapport à leur implémenation :
+  `main_practice_variable` (0/1) replaced by `n_main_practices`, the
+  number of distinct main practices observed across snapshots instead of
+  a `min != max` test which fail to detect a double change of main
+  practice.
 
 ## \[0.3.1\] - 2026-09-04
 

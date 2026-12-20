@@ -83,11 +83,8 @@ extract_stays_ssr(
 ## Value
 
 Retourne une lazy table contenant les séjours de soins de réadaptation.
-les séjours de soins de réadaptation. Si `output_table_name` est fourni,
-sauvegarde les résultats dans la table spécifiée dans Oracle et retourne
-`NULL` de manière invisible. Les colonnes sont les suivantes :
-uniquement si `patients_ids_filter` est renseigné ; remplace
-`NIR_ANO_17`).
+Les colonnes sont les suivantes : uniquement si `patients_ids_filter`
+est renseigné ; remplace `NIR_ANO_17`).
 
 - `NIR_ANO_17` : NIR anonymisé à 17 caractères (absent si
   `patients_ids_filter` est renseigné).

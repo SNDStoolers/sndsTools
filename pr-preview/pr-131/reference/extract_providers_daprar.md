@@ -1,9 +1,10 @@
 # Extraction des professionnels de santé libéraux (DA_PRA_R).
 
-Construit une ligne par couple praticien x cabinet à partir des photos
-mensuelles du référentiel `DA_PRA_R`. Implémentation reprise de
-`PROVIDER/provider.sas` du projet
-[easy_snds/etl_sas](https://gitlab.com/easy_snds/etl_sas).
+Construit une ligne par couple praticien x cabinet à partir des
+snapshots mensuels du référentiel `DA_PRA_R`. Implémentation reprise du
+projet
+[easy_snds/etl_sas/PROVIDER/provider.sas](https://gitlab.com/easy_snds/etl_sas)
+(Raphaël Fourchault).
 
 ## Usage
 
@@ -20,55 +21,65 @@ extract_providers_daprar(conn, specialty_filter = NULL, sup_columns = NULL)
 - specialty_filter:
 
   Character vector (Optionnel). Codes spécialités (`PFS_PRA_SPE`,
-  référentiel `IR_SPE_V`) à conserver. Défaut à `NULL`.
+  référentiel `IR_SPE_V`) à conserver. Défaut à `NULL` ie. Toutes
+  spécialités.
 
 - sup_columns:
 
   Character vector (Optionnel). Colonnes supplémentaires de `DA_PRA_R` à
-  inclure, valeurs de la première photo. Défaut à `NULL`.
+  inclure, valeurs du premier snapshot. Défaut à `NULL`.
 
 ## Value
 
 Lazy table, une ligne par couple praticien x cabinet. Les colonnes
-issues de `DA_PRA_R` gardent leur nom (valeurs de la première photo) :
+issues de `DA_PRA_R` gardent leur nom (valeurs du premier snapshot) :
 
 - PFS_PFS_NUM : Numéro du cabinet, clé de jointure à ER_PRS_F.
 
-- STA_PFS_NUM : Cabinet principal.
+- STA_PFS_NUM : Numéro du cabinet principal.
 
-- IPP_SEX_COD, IPP_ANN_NAI, PFS_PRA_SPE : Attributs du praticien.
+- IPP_SEX_COD (sexe), IPP_ANN_NAI (année de naissance), PFS_PRA_SPE
+  (spécialité) : Attributs du praticien.
 
-- PFS_ACP_DSD : Début de carrière, en date.
+- PFS_ACP_DSD : Date de début de carrière.
 
-- EXC_EXC_NAT : Nature d'activité.
+- EXC_EXC_NAT : Nature d'exercice (référentiel `IR_EPS_V`, ex. `01` ie
+  libéral intégral). Liste complète dans l' [annexe
+  CNAM](https://gitlab.com/healthdatahub/applications-du-hdh/documentation-snds/-/raw/master/snds/files/CNAM_NEW/dcir_et_referentiels/da_pra_r/Table_simplifi%C3%A9e_DA_PRA_R-Com21062021.pdf).
 
-- EXC_EFF_DSD : Date d'entrée déclarée, en date.
+- EXC_EFF_DSD : Date d'entrée déclarée.
 
 Colonnes calculées :
 
-- main_practice : 1 si le cabinet est le cabinet principal.
+- main_practice : 1 si le cabinet est le cabinet principal (ie.
+  STA_PFS_NUM == PFS_PFS_NUM).
 
-- main_practice_variable : 1 si le cabinet principal a changé.
+- n_main_practices : nombre de cabinets principaux distincts observés
+  sur les snapshots.
 
-- first_seen, last_seen : 1er et dernier mois observés.
+- first_seen, last_seen : 1er et dernier snapshots mensuels observés
+  (ex. `2024-05-01`).
 
-- end_date : Fin d'activité.
+- end_date : Fin d'activité (ex. `2024-06-01`).
 
-- end_declared : 1 si `end_date` vient de `EXC_EFF_DSD`.
+- end_declared : 1 si `end_date` vient de la date d'entrée déclarée
+  (`EXC_EFF_DSD`).
 
 - code_commune : Code commune INSEE (département + `PFS_EXC_COM`).
 
 ## Details
 
-La clé d'un couple est le triplet (`PFS_PFS_NUM`, `IPP_SEX_COD`,
-`IPP_ANN_NAI`) : le numéro de cabinet seul peut être réattribué, le sexe
+La clé unique identifiant un praticien et son cabinet est le triplet
+(`PFS_PFS_NUM`, `IPP_SEX_COD`, `IPP_ANN_NAI`). Il peut donc y avoir
+plusieurs lignes pour un praticien donné : un par cabinet. Dans ce cas,
+le cabinet principal est indiqué par la colonne `STA_PFS_NUM`. Le sexe
 et l'année de naissance sont vides pour les officines. Voir [la fiche
 sur le numéro de professionnel de
 santé](https://documentation-snds.health-data-hub.fr/snds/fiches/numero_professionel_sante.html#similitudes-et-differences-avec-le-rpps-et-adeli)
 de la documentation du SNDS.
 
-Les attributs sont ceux de la première photo de la clé. Les bornes
-temporelles sont calculées sur toutes les photos :
+Les attributs sont ceux du premier snapshot de la clé. Les bornes
+temporelles sont calculées sur tous les snapshots :
 
 - `first_seen` / `last_seen` : premier / dernier mois observé.
 
@@ -76,10 +87,6 @@ temporelles sont calculées sur toutes les photos :
   Si la clé ne porte que des cessations, la CNAM réécrit `EXC_EFF_DSD`
   avec la date de cessation : on prend alors son maximum (`end_declared`
   = 1).
-
-Les étapes géographiques du SAS (passage des codes commune en géographie
-2026, Corse, jointure à `location`) ne sont pas reprises : elles
-dépendent de tables externes au SNDS.
 
 ## See also
 
