@@ -48,3 +48,8 @@ mv-binary:
 # Concatenate all R functions into a single file to move into the CNAM server
 concat:
 	cat R/* > sndsTools.R
+# Publish a new version using the version from DESCRIPTION
+release:
+	@VERSION=$$(sed -n 's/^Version: //p' DESCRIPTION); \
+	git tag -a "v$$VERSION" -m "Release version $$VERSION" && \
+	git push origin "v$$VERSION"

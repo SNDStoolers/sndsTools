@@ -186,8 +186,7 @@ Néamoins, la lecture de certaines ressources peut être utile :
 
 On adhère au [versionnage sémantique](https://semver.org/spec/v2.0.0.html).
 
-Quand un version est prête à être publiée:
- - compléter le changelog dans `CHANGELOG.md` en suivant les conventions de ce fichier
- - créer une nouvelle release dans le terminal avec la commande `git tag -a vX.Y.Z -m "Release version X.Y.Z"` (remplacer X.Y.Z par le numéro de version)
- - pousser la nouvelle release sur GitHub avec `git push origin vX.Y.Z`
- - aller sur la page des releases du projet sur GitHub, et publier la release que vous venez de créer. Ajoutez la copie du changelog correspondant à cette release dans la description de la release ainsi que le nom des contributeurs.
+Quand une version est prête à être publiée:
+ - mettre à jour le champ `Version` dans `DESCRIPTION` et compléter le changelog dans `CHANGELOG.md` en suivant les conventions de ce fichier
+ - après avoir poussé ces changements sur `main`, créer et pousser le tag avec `make release`. Cette cible lit la version de `DESCRIPTION`, crée le tag annoté `vX.Y.Z` avec `git tag -a`, puis le pousse avec `git push origin vX.Y.Z`
+ - aller sur la page des releases du projet sur GitHub, et publier la release que vous venez de créer. La cible Git ne crée pas la release GitHub. Ajoutez la copie du changelog correspondant à cette release dans la description de la release ainsi que le nom des contributeurs.
