@@ -19,12 +19,12 @@ Source:
 
 Belloir A, Doutreligne M, Soeiro T, Dibling M (2026). *sndsTools:
 Extraction de recours aux soins sur le SNDS en R*. R package version
-0.1.2, <https://sndstoolers.github.io/sndsTools/index.html/>.
+0.3.1, <https://sndstoolers.github.io/sndsTools/index.html/>.
 
     @Manual{,
       title = {sndsTools: Extraction de recours aux soins sur le SNDS en R},
       author = {Antoine Belloir and Matthieu Doutreligne and Thomas Soeiro and Marc Dibling},
       year = {2026},
-      note = {R package version 0.1.2},
+      note = {R package version 0.3.1},
       url = {https://sndstoolers.github.io/sndsTools/index.html/},
     }

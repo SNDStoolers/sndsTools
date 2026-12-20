@@ -19,7 +19,7 @@
 
     <a class="navbar-brand me-2" href="../index.html">sndsTools</a>
 
-    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.1.2</small>
+    <small class="nav-text text-muted me-auto" data-bs-toggle="tooltip" data-bs-placement="bottom" title="">0.3.1</small>
 
 
     <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbar" aria-controls="navbar" aria-expanded="false" aria-label="Toggle navigation">
@@ -359,15 +359,18 @@ git</a></li>
 </h2>
 <p>On adhère au <a href="https://semver.org/spec/v2.0.0.html" class="external-link">versionnage
 sémantique</a>.</p>
-<p>Quand un version est prête à être publiée: - compléter le changelog
-dans <code>CHANGELOG.md</code> en suivant les conventions de ce fichier
-- créer une nouvelle release dans le terminal avec la commande
-<code>git tag -a vX.Y.Z -m "Release version X.Y.Z"</code> (remplacer
-X.Y.Z par le numéro de version) - pousser la nouvelle release sur GitHub
-avec <code>git push origin vX.Y.Z</code> - aller sur la page des
-releases du projet sur GitHub, et publier la release que vous venez de
-créer. Ajoutez la copie du changelog correspondant à cette release dans
-la description de la release ainsi que le nom des contributeurs.</p>
+<p>Quand une version est prête à être publiée: - mettre à jour le champ
+<code>Version</code> dans <code>DESCRIPTION</code> et compléter le
+changelog dans <code>CHANGELOG.md</code> en suivant les conventions de
+ce fichier - après avoir poussé ces changements sur <code>main</code>,
+créer et pousser le tag avec <code>make release</code>. Cette cible lit
+la version de <code>DESCRIPTION</code>, crée le tag annoté
+<code>vX.Y.Z</code> avec <code>git tag -a</code>, puis le pousse avec
+<code>git push origin vX.Y.Z</code> - aller sur la page des releases du
+projet sur GitHub, et publier la release que vous venez de créer. La
+cible Git ne crée pas la release GitHub. Ajoutez la copie du changelog
+correspondant à cette release dans la description de la release ainsi
+que le nom des contributeurs.</p>
 </div>
   </main><aside class="col-md-3"><nav id="toc" aria-label="Table of contents"><h2>On this page</h2>
     </nav></aside>
