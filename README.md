@@ -6,7 +6,7 @@
 
 ## Description
 
-Ce package R permet d'extraire des données de recours aux soins du SNDS (Système National des Données de Santé) pour une population donnée.
+Ce package R extrait des données de recours aux soins du SNDS (Système National des Données de Santé) pour une population donnée.
 
 ## Fonctionnalités
 
