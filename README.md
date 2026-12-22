@@ -12,12 +12,22 @@ Ce package R permet d'extraire des données de recours aux soins du SNDS (Systè
 
 Ce package R simplifie les étapes d'extraction de données du SNDS sur des données utilisées dans la majorité des études sur le SNDS. Les principales fonctionnalités couvertes sont les suivantes :
 
-- Effectuer l'extraction des tables individuelles pour les données suivantes :
-    - Consultations dans le DCIR,
-    - Médicaments dans le DCIR,
-    - Affections de longue durée (ALD),
-    - Hospitalisations dans le MCO,
-    - Consultations dans le MCO.
+- Extraction des tables individuelles :
+
+  | Fonction | Données |
+  |---|---|
+  | [`extract_consultations_erprsf()`](https://sndstoolers.github.io/sndsTools/reference/extract_consultations_erprsf.html) | Consultations dans le DCIR |
+  | [`extract_consultations_mcofcstc()`](https://sndstoolers.github.io/sndsTools/reference/extract_consultations_mcofcstc.html) | Consultations externes à l'hôpital (MCO) |
+  | [`extract_deaths()`](https://sndstoolers.github.io/sndsTools/reference/extract_deaths.html) | Décès et leurs causes médicales (CIM-10) |
+  | [`extract_drugs_erphaf()`](https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erphaf.html) | Délivrances de médicaments dans le DCIR |
+  | [`extract_drugs_erucdf()`](https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erucdf.html) | Dispensations de médicaments en accès précoces dans le DCIR |
+  | [`extract_ij_erprsf()`](https://sndstoolers.github.io/sndsTools/reference/extract_ij_erprsf.html) | Indemnités journalières sans retraitement (brutes) |
+  | [`extract_longtermdiseases_irimbr()`](https://sndstoolers.github.io/sndsTools/reference/extract_longtermdiseases_irimbr.html) | Affections de longue durée (ALD) |
+  | [`extract_providers_daprar()`](https://sndstoolers.github.io/sndsTools/reference/extract_providers_daprar.html) | Professionnels de santé libéraux (DA_PRA_R) |
+  | [`extract_stays_mcob()`](https://sndstoolers.github.io/sndsTools/reference/extract_stays_mcob.html) | Diagnostics des séjours hospitaliers (MCO) |
+  | [`extract_stays_ssr()`](https://sndstoolers.github.io/sndsTools/reference/extract_stays_ssr.html) | Diagnostics des séjours de soins de réadaptation (SSR) |
+
+  Détails sur la [page de référence](https://sndstoolers.github.io/sndsTools/reference/index.html).
 
 - Intègre les requêtes mois par mois sur la date de flux pour les données DCIR conformément aux recommandations de la CNAM.
 
@@ -29,17 +39,35 @@ Ce projet a été initié suite à la rencontre de plusieurs utilisateurs du SND
 
 C'est un projet communautaire, évolutif par nature, qui vise à rassembler les différents utilisateurs du SNDS.
 
-## Installation sur le portail de l'assurance maladie (CNAM)
+## Utilisation sur le portail de l'assurance maladie (portail Sniiram)
 
-Il est nécessaire de copier/coller le code source du paquet sur le portail CNAM. Pour cela, il faut suivre les étapes suivantes :
+Deux cas de figure :
 
-- 1. En local (sur votre ordinateur) : Télécharger [le fichier `sndsTool.R` de la dernière release du paquet disponible sur github](https://github.com/SNDStoolers/sndsTools/releases). Celui-ci contient toutes les fonctions du paquet.
+### Version V0.3.0, installée sur le portail
 
-- 2. En local, ouvrir le fichier `sndsTool.R` et copier tout son contenu.
+La version V0.3.0 est déjà installée sur le portail CNAM : chargez-la directement, sans étape d'installation :
 
-- 3. Sur le portail CNAM, coller le contenu de ce fichier dans un nouveau script R `sndsTools.R`.
+```r
+library(sndsTools)
+```
 
-- 4. Sur le portail CNAM, charger toutes les fonctions du paquet: `source("sndsTools.R")`
+Si une fonction manque ou diffère de la documentation, passez à la dernière version.
+
+### Installation de la dernière version
+
+La manipulation ci-dessous ne sert qu'à installer la dernière version du paquet. Elle consiste à copier/coller le code source du paquet sur le portail CNAM :
+
+#### En local (sur votre ordinateur)
+
+- 1. Télécharger [le fichier `sndsTool.R` de la dernière release du paquet disponible sur github](https://github.com/SNDStoolers/sndsTools/releases). Celui-ci contient toutes les fonctions du paquet.
+
+- 2. Ouvrir le fichier `sndsTool.R` et copier tout son contenu.
+
+#### Sur le portail CNAM
+
+- 3. Coller le contenu de ce fichier dans un nouveau script R `sndsTools.R`.
+
+- 4. Charger toutes les fonctions du paquet: `source("sndsTools.R")`
 
 ## Contexte technique
 

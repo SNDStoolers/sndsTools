@@ -6,15 +6,20 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+Contributors : Raphaël Fourchault, Matthieu Doutreligne
 
 ### Changed
 
-- **MAJOR** Removed `output_table_name` from `retrieve_psa()`, `retrieve_all_psa_from_idt()` and `retrieve_all_psa_from_psa()`: they return a lazy table. Use `create_table_from_query()` to save it in Oracle.
+- Removed `output_table_name` from `retrieve_psa()`, `retrieve_all_psa_from_idt()` and `retrieve_all_psa_from_psa()`: they return a lazy table. Use `create_table_from_query()` to save it in Oracle.
 - Messages use `logger` instead of `print()`.
 
 ### Fixed
 
 - `extract_drugs_erphaf()` with `patients_ids_filter` no longer fails when dplyr is not attached.
+
+### Added
+
+- Added `extract_providers_daprar()` - extracts one row per provider x practice from the monthly snapshots of `DA_PRA_R`, with first/last seen months and end of activity. Ported from `PROVIDER/provider.sas` of [easy_snds/etl_sas](https://gitlab.com/easy_snds/etl_sas) by Raphaël Fourchault. (#131). Changement par rapport à leur implémenation : `main_practice_variable` (0/1) replaced by `n_main_practices`, the number of distinct main practices observed across snapshots instead of a `min != max` test which fail to detect a double change of main practice.
 
 ## [0.3.1] - 2026-09-04
 Contributors : Matthieu Doutreligne, Thomas Soeiro, Victor Bret
