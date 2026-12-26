@@ -9,7 +9,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
-- Data schema in the README (`man/figures/schema.mmd`, rendered to PNG with `make schema`).
+- Data schema in the README (source: `man/figures/schema.mmd`).
 
 ### Changed
 
