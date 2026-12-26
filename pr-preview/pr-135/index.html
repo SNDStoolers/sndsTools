@@ -105,21 +105,24 @@
 <h2 id="schéma-des-données">Schéma des données<a class="anchor" aria-label="anchor" href="#sch%C3%A9ma-des-donn%C3%A9es"></a>
 </h2>
 <p>Chaque étude suit les mêmes étapes. Seuls les paramètres changent.</p>
-<pre class="mermaid"><code>flowchart TB
-    PARAM[/"&lt;b&gt;1 · Paramétrer&lt;/b&gt;&lt;br/&gt;période · codes · filtres&lt;br/&gt;&lt;i&gt;2024 · CIM-10 I61 à I64&lt;/i&gt;"/]
-    CONN[("&lt;b&gt;Connexion&lt;/b&gt;&lt;br/&gt;portail CNAM ou données synthétiques&lt;br/&gt;&lt;i&gt;connect_oracle()&lt;/i&gt;&lt;br/&gt;&lt;i&gt;connect_synthetic_data_avc()&lt;/i&gt;")]
-    CIBLE["&lt;b&gt;2 · Cibler&lt;/b&gt;&lt;br/&gt;une fonction extract_*() sans filtre patient&lt;br/&gt;&lt;i&gt;extract_stays_mcob()&lt;/i&gt;"]
-    IDS["&lt;b&gt;3 · Identifier&lt;/b&gt;&lt;br/&gt;tous les pseudo-NIR de chaque patient&lt;br/&gt;&lt;i&gt;retrieve_all_psa_from_psa()&lt;/i&gt;"]
+<pre class="mermaid"><code>%%{init: {"flowchart": {"wrappingWidth": 600}}}%%
+flowchart TB
+    PARAM["&lt;b&gt;1 · Paramétrer&lt;/b&gt;&lt;br/&gt;période · codes · filtres&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'&gt;start_date #lt;- as.Date(#quot;2024-01-01#quot;)&lt;br/&gt;end_date #lt;- as.Date(#quot;2024-12-31#quot;)&lt;br/&gt;codes_avc #lt;- c(#quot;I61#quot;, #quot;I62#quot;, #quot;I63#quot;, #quot;I64#quot;)&lt;/pre&gt;"]
+    CONN["&lt;b&gt;Connexion&lt;/b&gt;&lt;br/&gt;portail CNAM ou données synthétiques&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'&gt;conn #lt;- connect_oracle()&lt;/pre&gt;"]
+    CIBLE["&lt;b&gt;2 · Cibler&lt;/b&gt;&lt;br/&gt;une fonction extract_*() sans filtre patient&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'&gt;extract_stays_mcob(&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn, start_date, end_date,&lt;br/&gt;&amp;nbsp;&amp;nbsp;dp_cim10_codes_filter = codes_avc,&lt;br/&gt;&amp;nbsp;&amp;nbsp;or_dr_with_same_codes_filter = TRUE&lt;br/&gt;)&lt;/pre&gt;"]
+    IDS["&lt;b&gt;3 · Identifier&lt;/b&gt;&lt;br/&gt;tous les pseudo-NIR de chaque patient&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'&gt;retrieve_all_psa_from_psa(&lt;br/&gt;&amp;nbsp;&amp;nbsp;ben_table_name = #quot;TMP_PATIENTS_AVC_PSA#quot;,&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn = conn,&lt;br/&gt;&amp;nbsp;&amp;nbsp;check_arc_table = FALSE&lt;br/&gt;)&lt;/pre&gt;"]
 
     subgraph MODULES["&lt;b&gt;4 · Extraire&lt;/b&gt; : modules indépendants, à combiner"]
         direction TB
-        DCIR["&lt;b&gt;DCIR&lt;/b&gt;&lt;br/&gt;consultations&lt;br/&gt;médicaments&lt;br/&gt;indemnités journalières&lt;br/&gt;&lt;i&gt;extract_consultations_erprsf()&lt;/i&gt;&lt;br/&gt;&lt;i&gt;extract_drugs_erphaf()&lt;/i&gt;"]
-        PMSI["&lt;b&gt;PMSI&lt;/b&gt;&lt;br/&gt;séjours MCO&lt;br/&gt;séjours SSR&lt;br/&gt;consultations externes"]
-        REF["&lt;b&gt;Référentiels&lt;/b&gt;&lt;br/&gt;ALD&lt;br/&gt;décès&lt;br/&gt;&lt;i&gt;extract_longtermdiseases_irimbr()&lt;/i&gt;"]
+        DCIR["&lt;b&gt;DCIR&lt;/b&gt;&lt;br/&gt;consultations · médicaments · indemnités journalières&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'&gt;extract_consultations_erprsf(&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn, start_date, end_date,&lt;br/&gt;&amp;nbsp;&amp;nbsp;pse_spe_filter = c(32, 10, 47, 3),&lt;br/&gt;&amp;nbsp;&amp;nbsp;patients_ids_filter = patients_ids_filter&lt;br/&gt;)&lt;br/&gt;extract_drugs_erphaf(&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn, start_date, end_date,&lt;br/&gt;&amp;nbsp;&amp;nbsp;atc_cod_starts_with_filter = c(#quot;N#quot;, #quot;C#quot;),&lt;br/&gt;&amp;nbsp;&amp;nbsp;patients_ids_filter = patients_ids_filter&lt;br/&gt;)&lt;/pre&gt;"]
+        REF["&lt;b&gt;Référentiels&lt;/b&gt;&lt;br/&gt;ALD · décès&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'&gt;extract_longtermdiseases_irimbr(&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn, start_date, end_date,&lt;br/&gt;&amp;nbsp;&amp;nbsp;excl_etm_nat = c(#quot;11#quot;, #quot;12#quot;, #quot;13#quot;),&lt;br/&gt;&amp;nbsp;&amp;nbsp;patients_ids_filter = patients_ids_filter&lt;br/&gt;)&lt;/pre&gt;"]
+        PMSI["&lt;b&gt;PMSI&lt;/b&gt;&lt;br/&gt;séjours MCO · séjours SSR · consultations externes"]
         NEW["&lt;b&gt;Nouveau module&lt;/b&gt;&lt;br/&gt;patient · date · code"]
+        DCIR ~~~ PMSI
+        REF ~~~ NEW
     end
 
-    OUT["&lt;b&gt;5 · Analyser&lt;/b&gt;&lt;br/&gt;tables liées par BEN_IDT_ANO&lt;br/&gt;&lt;i&gt;count(PHA_ATC_CLA)&lt;/i&gt;"]
+    OUT["&lt;b&gt;5 · Analyser&lt;/b&gt;&lt;br/&gt;tables liées par BEN_IDT_ANO&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'&gt;drugs_result |&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;dplyr::count(PHA_ATC_CLA, sort = TRUE)&lt;/pre&gt;"]
 
     PARAM --&gt; CIBLE
     CONN --&gt; CIBLE
@@ -134,15 +137,7 @@
     class CONN,CIBLE,IDS,DCIR,PMSI,REF outil
     class NEW ajout
     style MODULES fill:none,stroke:#3b8ba5</code></pre>
-<p>Jaune : propre à l’étude. Bleu : fourni par <code>sndsTools</code>. Pointillés : extension. En italique : les appels du <a href="https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html">tutoriel AVC</a>.</p>
-<ul>
-<li>
-<strong>Modulaire</strong> : une fonction par domaine de soins, utilisable seule.</li>
-<li>
-<strong>Réplicable</strong> : même code sur le portail CNAM et sur données synthétiques, filtres qualité intégrés.</li>
-<li>
-<strong>Généralisable</strong> : période, codes et patients sont des arguments.</li>
-</ul>
+<p>Jaune : propre à l’étude. Bleu : fourni par <code>sndsTools</code>. Pointillés : extension. Blocs de code : les appels du <a href="https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html">tutoriel AVC</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="historique">Historique<a class="anchor" aria-label="anchor" href="#historique"></a>

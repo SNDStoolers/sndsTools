@@ -33,21 +33,24 @@ principales fonctionnalités couvertes sont les suivantes :
 Chaque étude suit les mêmes étapes. Seuls les paramètres changent.
 
 ``` mermaid
+%%{init: {"flowchart": {"wrappingWidth": 600}}}%%
 flowchart TB
-    PARAM[/"<b>1 · Paramétrer</b><br/>période · codes · filtres<br/><i>2024 · CIM-10 I61 à I64</i>"/]
-    CONN[("<b>Connexion</b><br/>portail CNAM ou données synthétiques<br/><i>connect_oracle()</i><br/><i>connect_synthetic_data_avc()</i>")]
-    CIBLE["<b>2 · Cibler</b><br/>une fonction extract_*() sans filtre patient<br/><i>extract_stays_mcob()</i>"]
-    IDS["<b>3 · Identifier</b><br/>tous les pseudo-NIR de chaque patient<br/><i>retrieve_all_psa_from_psa()</i>"]
+    PARAM["<b>1 · Paramétrer</b><br/>période · codes · filtres<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'>start_date #lt;- as.Date(#quot;2024-01-01#quot;)<br/>end_date #lt;- as.Date(#quot;2024-12-31#quot;)<br/>codes_avc #lt;- c(#quot;I61#quot;, #quot;I62#quot;, #quot;I63#quot;, #quot;I64#quot;)</pre>"]
+    CONN["<b>Connexion</b><br/>portail CNAM ou données synthétiques<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'>conn #lt;- connect_oracle()</pre>"]
+    CIBLE["<b>2 · Cibler</b><br/>une fonction extract_*() sans filtre patient<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'>extract_stays_mcob(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;dp_cim10_codes_filter = codes_avc,<br/>&nbsp;&nbsp;or_dr_with_same_codes_filter = TRUE<br/>)</pre>"]
+    IDS["<b>3 · Identifier</b><br/>tous les pseudo-NIR de chaque patient<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'>retrieve_all_psa_from_psa(<br/>&nbsp;&nbsp;ben_table_name = #quot;TMP_PATIENTS_AVC_PSA#quot;,<br/>&nbsp;&nbsp;conn = conn,<br/>&nbsp;&nbsp;check_arc_table = FALSE<br/>)</pre>"]
 
     subgraph MODULES["<b>4 · Extraire</b> : modules indépendants, à combiner"]
         direction TB
-        DCIR["<b>DCIR</b><br/>consultations<br/>médicaments<br/>indemnités journalières<br/><i>extract_consultations_erprsf()</i><br/><i>extract_drugs_erphaf()</i>"]
-        PMSI["<b>PMSI</b><br/>séjours MCO<br/>séjours SSR<br/>consultations externes"]
-        REF["<b>Référentiels</b><br/>ALD<br/>décès<br/><i>extract_longtermdiseases_irimbr()</i>"]
+        DCIR["<b>DCIR</b><br/>consultations · médicaments · indemnités journalières<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'>extract_consultations_erprsf(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;pse_spe_filter = c(32, 10, 47, 3),<br/>&nbsp;&nbsp;patients_ids_filter = patients_ids_filter<br/>)<br/>extract_drugs_erphaf(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;atc_cod_starts_with_filter = c(#quot;N#quot;, #quot;C#quot;),<br/>&nbsp;&nbsp;patients_ids_filter = patients_ids_filter<br/>)</pre>"]
+        REF["<b>Référentiels</b><br/>ALD · décès<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'>extract_longtermdiseases_irimbr(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;excl_etm_nat = c(#quot;11#quot;, #quot;12#quot;, #quot;13#quot;),<br/>&nbsp;&nbsp;patients_ids_filter = patients_ids_filter<br/>)</pre>"]
+        PMSI["<b>PMSI</b><br/>séjours MCO · séjours SSR · consultations externes"]
         NEW["<b>Nouveau module</b><br/>patient · date · code"]
+        DCIR ~~~ PMSI
+        REF ~~~ NEW
     end
 
-    OUT["<b>5 · Analyser</b><br/>tables liées par BEN_IDT_ANO<br/><i>count(PHA_ATC_CLA)</i>"]
+    OUT["<b>5 · Analyser</b><br/>tables liées par BEN_IDT_ANO<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black'>drugs_result |><br/>&nbsp;&nbsp;dplyr::count(PHA_ATC_CLA, sort = TRUE)</pre>"]
 
     PARAM --> CIBLE
     CONN --> CIBLE
@@ -65,13 +68,8 @@ flowchart TB
 ```
 
 Jaune : propre à l’étude. Bleu : fourni par `sndsTools`. Pointillés :
-extension. En italique : les appels du [tutoriel
+extension. Blocs de code : les appels du [tutoriel
 AVC](https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html).
-
-- **Modulaire** : une fonction par domaine de soins, utilisable seule.
-- **Réplicable** : même code sur le portail CNAM et sur données
-  synthétiques, filtres qualité intégrés.
-- **Généralisable** : période, codes et patients sont des arguments.
 
 ## Historique
 
