@@ -1,5 +1,5 @@
 %%{init: {"flowchart": {"wrappingWidth": 600}}}%%
-%% Update: paste into https://mermaid.live, export as PNG to man/figures/schema.png
+%% Update: `make schema` (node), or paste into https://mermaid.live and export as PNG to man/figures/schema.png
 flowchart TB
     PARAM["<b>1 · Paramétrer</b><br/>période · codes · filtres<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>start_date #lt;- as.Date(#quot;2024-01-01#quot;)<br/>end_date #lt;- as.Date(#quot;2024-12-31#quot;)<br/>codes_cible #lt;- c(#quot;I61#quot;, #quot;I62#quot;, #quot;I63#quot;, #quot;I64#quot;)</pre>"]
     CONN["<b>Connexion</b><br/>portail CNAM ou données synthétiques<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>conn #lt;- connect_oracle()</pre>"]
