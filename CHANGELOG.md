@@ -7,6 +7,10 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+### Added
+
+- Data schema (Mermaid) in the README and on the pkgdown home page.
+
 ### Changed
 
 - **MAJOR** Removed `output_table_name` from `retrieve_psa()`, `retrieve_all_psa_from_idt()` and `retrieve_all_psa_from_psa()`: they return a lazy table. Use `create_table_from_query()` to save it in Oracle.
