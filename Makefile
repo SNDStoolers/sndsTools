@@ -2,18 +2,17 @@
 check:
 	Rscript -e 'devtools::check(error_on="error")'
 # Build the package website
-site: schema
+site:
 	Rscript -e 'roxygen2::roxygenise()'
 	Rscript -e 'pkgdown::clean_site();devtools::load_all();pkgdown::build_site()'
 # Build the package website (only modified files are rebuilt)
-site-lazy: schema
+site-lazy:
 	Rscript -e 'pkgdown::build_site(lazy = TRUE)'
 # Build one vignette: usage make vignette FILE=vignettes/01-setup.Rmd
 vignette:
 	Rscript -e 'devtools::load_all();devtools::build_rmd("${FILE}")'
-# Render the README schema, only if its source changed (requires webshot2 and Chrome)
-schema: man/figures/schema.png
-man/figures/schema.png: man/figures/schema.mmd tools/render_schema.R
+# Update the README schema after editing man/figures/schema.mmd (requires webshot2 and Chrome)
+schema:
 	Rscript tools/render_schema.R
 # install the package
 install:
