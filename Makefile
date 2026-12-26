@@ -11,9 +11,6 @@ site-lazy:
 # Build one vignette: usage make vignette FILE=vignettes/01-setup.Rmd
 vignette:
 	Rscript -e 'devtools::load_all();devtools::build_rmd("${FILE}")'
-# Update the README schema after editing man/figures/schema.mmd (requires webshot2 and Chrome)
-schema:
-	Rscript tools/render_schema.R
 # install the package
 install:
 	Rscript -e 'devtools::install(upgrade=FALSE)'
