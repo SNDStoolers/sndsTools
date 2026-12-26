@@ -10,7 +10,8 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ### Added
 
-- Data schema (Mermaid) in the README and on the pkgdown home page.
+- Data schema in the README (`man/figures/schema.mmd`, rendered to PNG
+  with `make schema`).
 
 ### Changed
 

@@ -12,13 +12,6 @@
 <script src="deps/headroom-0.11.0/headroom.min.js"></script><script src="deps/headroom-0.11.0/jQuery.headroom.min.js"></script><script src="deps/bootstrap-toc-1.0.1/bootstrap-toc.min.js"></script><script src="deps/clipboard.js-2.0.11/clipboard.min.js"></script><script src="deps/search-1.0.0/autocomplete.jquery.min.js"></script><script src="deps/search-1.0.0/fuse.min.js"></script><script src="deps/search-1.0.0/mark.min.js"></script><!-- pkgdown --><script src="pkgdown.js"></script><meta property="og:title" content="Extraction de recours aux soins sur le SNDS en R">
 <meta name="description" content="Code d'extraction de données du SNDS.">
 <meta property="og:description" content="Code d'extraction de données du SNDS.">
-<script type="module">
-  import mermaid from "https://cdn.jsdelivr.net/npm/mermaid@11/dist/mermaid.esm.min.mjs";
-  const blocks = document.querySelectorAll("pre.mermaid");
-  blocks.forEach((block) => { block.textContent = block.textContent; });
-  mermaid.initialize({ startOnLoad: false });
-  await mermaid.run({ nodes: blocks });
-</script>
 </head>
 <body>
     <a href="#main" class="visually-hidden-focusable">Skip to contents</a>
@@ -105,38 +98,9 @@
 <h2 id="schéma-des-données">Schéma des données<a class="anchor" aria-label="anchor" href="#sch%C3%A9ma-des-donn%C3%A9es"></a>
 </h2>
 <p>Chaque étude suit les mêmes étapes. Seuls les paramètres changent.</p>
-<pre class="mermaid"><code>%%{init: {"flowchart": {"wrappingWidth": 600}}}%%
-flowchart TB
-    PARAM["&lt;b&gt;1 · Paramétrer&lt;/b&gt;&lt;br/&gt;période · codes · filtres&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' &gt;#35; ex. tutoriel AVC&lt;br/&gt;start_date #lt;- as.Date(#quot;2024-01-01#quot;)&lt;br/&gt;end_date #lt;- as.Date(#quot;2024-12-31#quot;)&lt;br/&gt;codes_cible #lt;- c(#quot;I61#quot;, #quot;I62#quot;, #quot;I63#quot;, #quot;I64#quot;)&lt;/pre&gt;"]
-    CONN["&lt;b&gt;Connexion&lt;/b&gt;&lt;br/&gt;portail CNAM ou données synthétiques&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' &gt;#35; ex. tutoriel AVC&lt;br/&gt;conn #lt;- connect_oracle()&lt;/pre&gt;"]
-    CIBLE["&lt;b&gt;2 · Cibler&lt;/b&gt;&lt;br/&gt;une fonction extract_*() sans filtre patient&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' &gt;#35; ex. tutoriel AVC&lt;br/&gt;cible #lt;- extract_stays_mcob(&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn, start_date, end_date,&lt;br/&gt;&amp;nbsp;&amp;nbsp;dp_cim10_codes_filter = codes_cible,&lt;br/&gt;&amp;nbsp;&amp;nbsp;or_dr_with_same_codes_filter = TRUE&lt;br/&gt;)&lt;/pre&gt;"]
-    IDS["&lt;b&gt;3 · Identifier&lt;/b&gt;&lt;br/&gt;tous les pseudo-NIR de chaque patient&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' &gt;#35; ex. tutoriel AVC&lt;br/&gt;patients #lt;- retrieve_all_psa_from_psa(&lt;br/&gt;&amp;nbsp;&amp;nbsp;ben_table_name = cible,&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn = conn,&lt;br/&gt;&amp;nbsp;&amp;nbsp;check_arc_table = FALSE&lt;br/&gt;)&lt;/pre&gt;"]
-
-    subgraph MODULES["&lt;b&gt;4 · Extraire&lt;/b&gt; : modules indépendants, à combiner"]
-        direction TB
-        DCIR["&lt;b&gt;DCIR&lt;/b&gt;&lt;br/&gt;consultations · médicaments · indemnités journalières&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' &gt;#35; ex. tutoriel AVC&lt;br/&gt;consultations #lt;- extract_consultations_erprsf(&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn, start_date, end_date,&lt;br/&gt;&amp;nbsp;&amp;nbsp;pse_spe_filter = c(32, 10, 47, 3),&lt;br/&gt;&amp;nbsp;&amp;nbsp;patients_ids_filter = patients&lt;br/&gt;)&lt;br/&gt;medicaments #lt;- extract_drugs_erphaf(&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn, start_date, end_date,&lt;br/&gt;&amp;nbsp;&amp;nbsp;atc_cod_starts_with_filter = c(#quot;N#quot;, #quot;C#quot;),&lt;br/&gt;&amp;nbsp;&amp;nbsp;patients_ids_filter = patients&lt;br/&gt;)&lt;/pre&gt;"]
-        REF["&lt;b&gt;Référentiels&lt;/b&gt;&lt;br/&gt;ALD · décès&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' &gt;#35; ex. tutoriel AVC&lt;br/&gt;ald #lt;- extract_longtermdiseases_irimbr(&lt;br/&gt;&amp;nbsp;&amp;nbsp;conn, start_date, end_date,&lt;br/&gt;&amp;nbsp;&amp;nbsp;excl_etm_nat = c(#quot;11#quot;, #quot;12#quot;, #quot;13#quot;),&lt;br/&gt;&amp;nbsp;&amp;nbsp;patients_ids_filter = patients&lt;br/&gt;)&lt;/pre&gt;"]
-        PMSI["&lt;b&gt;PMSI&lt;/b&gt;&lt;br/&gt;séjours MCO · séjours SSR · consultations externes"]
-        NEW["&lt;b&gt;Module custom de l'utilisateur&lt;/b&gt;&lt;br/&gt;patient · date · code"]
-        DCIR ~~~ PMSI
-        REF ~~~ NEW
-    end
-
-    OUT["&lt;b&gt;5 · Analyser&lt;/b&gt;&lt;br/&gt;tables liées par BEN_IDT_ANO&lt;pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' &gt;#35; ex. tutoriel AVC&lt;br/&gt;medicaments |&gt;&lt;br/&gt;&amp;nbsp;&amp;nbsp;dplyr::count(PHA_ATC_CLA, sort = TRUE)&lt;/pre&gt;"]
-
-    PARAM --&gt; CIBLE
-    CONN --&gt; CIBLE
-    CIBLE -- "cible" --&gt; IDS
-    IDS -- "patients" --&gt; MODULES
-    MODULES -- "consultations · medicaments · ald" --&gt; OUT
-
-    classDef etude fill:#fff3d6,stroke:#c98a00,color:#222
-    classDef outil fill:#e3f3f8,stroke:#3b8ba5,color:#222
-    classDef ajout fill:#ffffff,stroke:#777777,color:#222,stroke-dasharray:5 4
-    class PARAM,OUT etude
-    class CONN,CIBLE,IDS,DCIR,PMSI,REF outil
-    class NEW ajout
-    style MODULES fill:none,stroke:#3b8ba5</code></pre>
+<div class="float">
+<img src="reference/figures/schema.png" alt="Schéma des données : paramétrer, cibler, identifier, extraire, analyser"><div class="figcaption">Schéma des données : paramétrer, cibler, identifier, extraire, analyser</div>
+</div>
 <p>Jaune : propre à l’étude. Bleu : fourni par <code>sndsTools</code>. Pointillés : extension. Blocs de code : exemple simplifié du <a href="https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html">tutoriel AVC</a>.</p>
 </div>
 <div class="section level2">
