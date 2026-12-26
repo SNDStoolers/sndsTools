@@ -8,6 +8,10 @@ adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## \[Unreleased\]
 
+### Added
+
+- Data schema in the README (source: `man/figures/schema.mmd`).
+
 ### Changed
 
 - **MAJOR** Removed `output_table_name` from

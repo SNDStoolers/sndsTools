@@ -28,6 +28,19 @@ principales fonctionnalités couvertes sont les suivantes :
   information dans le
   DCIR](https://documentation-snds.health-data-hub.fr/snds/fiches/sas_prestation_dcir.html#recommandations-pour-les-requetes)).
 
+## Schéma des données
+
+Chaque étude suit les mêmes étapes. Seuls les paramètres changent.
+
+![Schéma des données : paramétrer, cibler, identifier, extraire,
+analyser](reference/figures/schema.png)
+
+Schéma des données : paramétrer, cibler, identifier, extraire, analyser
+
+Jaune : propre à l’étude. Bleu : fourni par `sndsTools`. Pointillés :
+extension. Blocs de code : exemple simplifié du [tutoriel
+AVC](https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html).
+
 ## Historique
 
 Ce projet a été initié suite à la rencontre de plusieurs utilisateurs du
@@ -62,10 +75,6 @@ l’assurance maladie (CNAM)](https://portail.sniiram.ameli.fr/). Pour
 mener utiliser ce package, il est nécessaire d’avoir un accès aux
 [données individuelles bénéficiaires exhaustives de consommation de
 soins](https://documentation-snds.health-data-hub.fr/snds/formation_snds/documents_cnam/guides_pedagogiques_snds/guide_pedagogique_acces_permanents.html#qui-a-acces-au-snds-et-a-quelles-donnees).
-
-### Schéma de flux de données
-
-TODO (figure à mettre dans man/figures)
 
 ### Technologies
 
