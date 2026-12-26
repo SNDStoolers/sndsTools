@@ -2,18 +2,19 @@
 check:
 	Rscript -e 'devtools::check(error_on="error")'
 # Build the package website
-site:
+site: schema
 	Rscript -e 'roxygen2::roxygenise()'
 	Rscript -e 'pkgdown::clean_site();devtools::load_all();pkgdown::build_site()'
 # Build the package website (only modified files are rebuilt)
-site-lazy:
+site-lazy: schema
 	Rscript -e 'pkgdown::build_site(lazy = TRUE)'
 # Build one vignette: usage make vignette FILE=vignettes/01-setup.Rmd
 vignette:
 	Rscript -e 'devtools::load_all();devtools::build_rmd("${FILE}")'
-# Render the README schema (requires node)
-schema:
-	npx -y @mermaid-js/mermaid-cli -i man/figures/schema.mmd -o man/figures/schema.png -s 2 -b white
+# Render the README schema, only if its source changed (requires webshot2 and Chrome)
+schema: man/figures/schema.png
+man/figures/schema.png: man/figures/schema.mmd tools/render_schema.R
+	Rscript tools/render_schema.R
 # install the package
 install:
 	Rscript -e 'devtools::install(upgrade=FALSE)'
