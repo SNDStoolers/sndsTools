@@ -35,22 +35,22 @@ Chaque étude suit les mêmes étapes. Seuls les paramètres changent.
 ``` mermaid
 %%{init: {"flowchart": {"wrappingWidth": 600}}}%%
 flowchart TB
-    PARAM["<b>1 · Paramétrer</b><br/>période · codes · filtres<br/><i>ex. tutoriel AVC</i><pre style='text-align:left;margin:2px 0 0;padding:6px;background:white;color:black'>start_date #lt;- as.Date(#quot;2024-01-01#quot;)<br/>end_date #lt;- as.Date(#quot;2024-12-31#quot;)<br/>codes_cible #lt;- c(#quot;I61#quot;, #quot;I62#quot;, #quot;I63#quot;, #quot;I64#quot;)</pre>"]
-    CONN["<b>Connexion</b><br/>portail CNAM ou données synthétiques<br/><i>ex. tutoriel AVC</i><pre style='text-align:left;margin:2px 0 0;padding:6px;background:white;color:black'>conn #lt;- connect_oracle()</pre>"]
-    CIBLE["<b>2 · Cibler</b><br/>une fonction extract_*() sans filtre patient<br/><i>ex. tutoriel AVC</i><pre style='text-align:left;margin:2px 0 0;padding:6px;background:white;color:black'>cible #lt;- extract_stays_mcob(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;dp_cim10_codes_filter = codes_cible,<br/>&nbsp;&nbsp;or_dr_with_same_codes_filter = TRUE<br/>)</pre>"]
-    IDS["<b>3 · Identifier</b><br/>tous les pseudo-NIR de chaque patient<br/><i>ex. tutoriel AVC</i><pre style='text-align:left;margin:2px 0 0;padding:6px;background:white;color:black'>patients #lt;- retrieve_all_psa_from_psa(<br/>&nbsp;&nbsp;ben_table_name = cible,<br/>&nbsp;&nbsp;conn = conn,<br/>&nbsp;&nbsp;check_arc_table = FALSE<br/>)</pre>"]
+    PARAM["<b>1 · Paramétrer</b><br/>période · codes · filtres<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>start_date #lt;- as.Date(#quot;2024-01-01#quot;)<br/>end_date #lt;- as.Date(#quot;2024-12-31#quot;)<br/>codes_cible #lt;- c(#quot;I61#quot;, #quot;I62#quot;, #quot;I63#quot;, #quot;I64#quot;)</pre>"]
+    CONN["<b>Connexion</b><br/>portail CNAM ou données synthétiques<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>conn #lt;- connect_oracle()</pre>"]
+    CIBLE["<b>2 · Cibler</b><br/>une fonction extract_*() sans filtre patient<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>cible #lt;- extract_stays_mcob(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;dp_cim10_codes_filter = codes_cible,<br/>&nbsp;&nbsp;or_dr_with_same_codes_filter = TRUE<br/>)</pre>"]
+    IDS["<b>3 · Identifier</b><br/>tous les pseudo-NIR de chaque patient<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>patients #lt;- retrieve_all_psa_from_psa(<br/>&nbsp;&nbsp;ben_table_name = cible,<br/>&nbsp;&nbsp;conn = conn,<br/>&nbsp;&nbsp;check_arc_table = FALSE<br/>)</pre>"]
 
     subgraph MODULES["<b>4 · Extraire</b> : modules indépendants, à combiner"]
         direction TB
-        DCIR["<b>DCIR</b><br/>consultations · médicaments · indemnités journalières<br/><i>ex. tutoriel AVC</i><pre style='text-align:left;margin:2px 0 0;padding:6px;background:white;color:black'>consultations #lt;- extract_consultations_erprsf(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;pse_spe_filter = c(32, 10, 47, 3),<br/>&nbsp;&nbsp;patients_ids_filter = patients<br/>)<br/>medicaments #lt;- extract_drugs_erphaf(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;atc_cod_starts_with_filter = c(#quot;N#quot;, #quot;C#quot;),<br/>&nbsp;&nbsp;patients_ids_filter = patients<br/>)</pre>"]
-        REF["<b>Référentiels</b><br/>ALD · décès<br/><i>ex. tutoriel AVC</i><pre style='text-align:left;margin:2px 0 0;padding:6px;background:white;color:black'>ald #lt;- extract_longtermdiseases_irimbr(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;excl_etm_nat = c(#quot;11#quot;, #quot;12#quot;, #quot;13#quot;),<br/>&nbsp;&nbsp;patients_ids_filter = patients<br/>)</pre>"]
+        DCIR["<b>DCIR</b><br/>consultations · médicaments · indemnités journalières<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>consultations #lt;- extract_consultations_erprsf(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;pse_spe_filter = c(32, 10, 47, 3),<br/>&nbsp;&nbsp;patients_ids_filter = patients<br/>)<br/>medicaments #lt;- extract_drugs_erphaf(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;atc_cod_starts_with_filter = c(#quot;N#quot;, #quot;C#quot;),<br/>&nbsp;&nbsp;patients_ids_filter = patients<br/>)</pre>"]
+        REF["<b>Référentiels</b><br/>ALD · décès<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>ald #lt;- extract_longtermdiseases_irimbr(<br/>&nbsp;&nbsp;conn, start_date, end_date,<br/>&nbsp;&nbsp;excl_etm_nat = c(#quot;11#quot;, #quot;12#quot;, #quot;13#quot;),<br/>&nbsp;&nbsp;patients_ids_filter = patients<br/>)</pre>"]
         PMSI["<b>PMSI</b><br/>séjours MCO · séjours SSR · consultations externes"]
         NEW["<b>Module custom de l'utilisateur</b><br/>patient · date · code"]
         DCIR ~~~ PMSI
         REF ~~~ NEW
     end
 
-    OUT["<b>5 · Analyser</b><br/>tables liées par BEN_IDT_ANO<br/><i>ex. tutoriel AVC</i><pre style='text-align:left;margin:2px 0 0;padding:6px;background:white;color:black'>medicaments |><br/>&nbsp;&nbsp;dplyr::count(PHA_ATC_CLA, sort = TRUE)</pre>"]
+    OUT["<b>5 · Analyser</b><br/>tables liées par BEN_IDT_ANO<pre style='text-align:left;margin:6px 0 0;padding:6px;background:white;color:black' >#35; ex. tutoriel AVC<br/>medicaments |><br/>&nbsp;&nbsp;dplyr::count(PHA_ATC_CLA, sort = TRUE)</pre>"]
 
     PARAM --> CIBLE
     CONN --> CIBLE
