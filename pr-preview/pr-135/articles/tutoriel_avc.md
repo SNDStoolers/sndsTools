@@ -70,9 +70,9 @@ if (dir.exists("~/sasdata1")) {
     end_date = as.Date("2024-12-31")
   )
 }
-#> INFO [2026-12-26 22:05:47] Charge le package sndsTools.
+#> INFO [2026-12-26 22:06:31] Charge le package sndsTools.
 #> Variables d'environment TZ et ORA_SDTZ fixées à 'Europe/Paris.'
-#> INFO [2026-12-26 22:05:47] Connection to an existing database at: /home/runner/.cache/sndsTools/synthetic_snds_parquet
+#> INFO [2026-12-26 22:06:31] Connection to an existing database at: /home/runner/.cache/sndsTools/synthetic_snds_parquet
 # packages utiles pour l'analyse
 library(dplyr)
 library(lubridate)
@@ -150,11 +150,11 @@ kable(sejours_avc_head)
 
 | ETA_NUM | RSA_NUM | SEJ_NUM | SEJ_NBJ | NBR_DGN | NBR_RUM | NBR_ACT | ENT_MOD | ENT_PRV | SOR_MOD | SOR_DES | DGN_PAL | DGN_REL | GRG_GHM | BDI_DEP | BDI_COD | COD_SEX | AGE_ANN | AGE_JOU | NIR_ANO_17 | EXE_SOI_DTD | EXE_SOI_DTF | DGN_PAL_UM | DGN_REL_UM | ASS_DGN |
 |---:|---:|---:|---:|---:|---:|---:|:---|:---|:---|:---|:---|:---|:---|:---|:---|:---|---:|---:|---:|:---|:---|:---|:---|:---|
+| 143041 | 16 | 16 | 15 | 3 | 2 | 10 | 6 | 5 | 6 | 1 | I63 | I48 | 06M50 | 13 | 16315 | 1 | 78 | 138 | 10071 | 2024-06-13 | 2024-06-28 | I10 | I12 | NA |
 | 190076 | 3 | 3 | 10 | 3 | 2 | 6 | 7 | 6 | 6 | 5 | I62 | NA | 05K76 | 94 | 81924 | 2 | 45 | 36 | 10050 | 2024-06-22 | 2024-07-02 | I50 | I63 | NA |
-| 153240 | 7 | 7 | 14 | 2 | 2 | 18 | 7 | 5 | 6 | 5 | I10 | I61 | 05C76 | 50 | 02175 | 2 | 61 | 206 | 10041 | 2024-04-29 | 2024-05-13 | I20 | NA | NA |
+| 153240 | 7 | 7 | 14 | 2 | 2 | 18 | 7 | 5 | 6 | 5 | I10 | I61 | 05C76 | 50 | 02175 | 2 | 61 | 206 | 10041 | 2024-04-29 | 2024-05-13 | I11 | I70 | NA |
 | 807015 | 12 | 12 | 8 | 2 | 1 | 0 | 6 | 1 | 6 | 3 | I62 | NA | 06C82 | 42 | 30384 | 2 | 33 | 102 | 10089 | 2024-03-27 | 2024-04-04 | I64 | NA | NA |
 | 883006 | 23 | 23 | 17 | 2 | 2 | 11 | 6 | 2 | 6 | 7 | I62 | NA | 05M30 | 08 | 49331 | 2 | 78 | 37 | 10035 | 2024-06-04 | 2024-06-21 | I10 | I10 | NA |
-| 190076 | 3 | 3 | 10 | 3 | 2 | 6 | 7 | 6 | 6 | 5 | I62 | NA | 05K76 | 94 | 81924 | 2 | 45 | 36 | 10050 | 2024-06-22 | 2024-07-02 | I25 | NA | NA |
 
 ``` r
 
@@ -182,8 +182,8 @@ kable(avc_par_type)
 |:--------|----:|------------:|
 | I61     |   2 |         9.5 |
 | I62     |  12 |        57.1 |
-| I10     |   3 |        14.3 |
 | I63     |   4 |        19.0 |
+| I10     |   3 |        14.3 |
 
 ### Étape 2 : Identification des patients uniques
 
@@ -249,7 +249,7 @@ consultations_result <- extract_consultations_erprsf(
   dis_dtd_lag_months = 6, # Décalage standard 6 mois
   patients_ids_filter = patients_ids_filter
 )
-#> INFO [2026-12-26 22:05:52] Extracting consultations with speciality codes 32 or 10 or 47 or 3
+#> INFO [2026-12-26 22:06:37] Extracting consultations with speciality codes 32 or 10 or 47 or 3
 
 # Récupérer un aperçu des consultations
 consultations_avc_head <- consultations_result |>
@@ -304,7 +304,7 @@ ald_result <- extract_longtermdiseases_irimbr(
   excl_etm_nat = c("11", "12", "13"), # Exclure accidents travail/maladies pro
   patients_ids_filter = patients_ids_for_ald
 )
-#> INFO [2026-12-26 22:05:52] Extracting LTD status for all ICD 10 codes...
+#> INFO [2026-12-26 22:06:38] Extracting LTD status for all ICD 10 codes...
 
 # Récupérer un aperçu des ALD
 ald_avc_head <- ald_result |>
@@ -317,11 +317,11 @@ kable(ald_avc_head)
 
 | BEN_IDT_ANO | BEN_NIR_PSA | BEN_RNG_GEM | IMB_ALD_NUM | IMB_ALD_DTD | IMB_ALD_DTF | IMB_ETM_NAT | MED_MTF_COD |
 |---:|---:|---:|---:|:---|:---|:---|:---|
-| 51 | 10050 | 1 | 8 | 2023-08-23 | 2024-01-26 | 02 | I70 |
-| 87 | 10086 | 1 | 12 | 2023-03-05 | 2025-12-14 | 02 | I25 |
 | 43 | 10042 | 1 | 5 | 2023-07-28 | 2024-04-25 | 01 | I50 |
 | 95 | 10094 | 1 | 8 | 2023-05-01 | 2026-02-08 | 03 | I13 |
+| 87 | 10086 | 1 | 8 | 2023-06-07 | 2025-10-05 | 01 | I21 |
 | 42 | 10041 | 1 | 1 | 2023-06-08 | 2026-01-23 | 01 | I20 |
+| 43 | 10042 | 1 | 8 | 2023-11-02 | 2026-03-27 | 01 | I60 |
 
 ``` r
 
@@ -339,8 +339,8 @@ kable(head(ald_resume, 5))
 |:------------|----:|------------:|
 | I70         |   2 |        25.0 |
 | I60         |   1 |        12.5 |
-| I25         |   1 |        12.5 |
 | I21         |   1 |        12.5 |
+| I25         |   1 |        12.5 |
 | I50         |   1 |        12.5 |
 
 ``` r
@@ -391,9 +391,9 @@ drugs_result <- extract_drugs_erphaf(
   dis_dtd_lag_months = 6, # Décalage standard 6 mois
   sup_columns = NULL # Pas de colonnes supplémentaires
 )
-#> INFO [2026-12-26 22:05:52] Extracting drug dispenses with ATC codes starting with N or C
-#> INFO [2026-12-26 22:05:52] Extracting drug dispenses for all CIP13 codes
-#> INFO [2026-12-26 22:05:52] Filtre codes médicaments :
+#> INFO [2026-12-26 22:06:38] Extracting drug dispenses with ATC codes starting with N or C
+#> INFO [2026-12-26 22:06:38] Extracting drug dispenses for all CIP13 codes
+#> INFO [2026-12-26 22:06:38] Filtre codes médicaments :
 #> (PHA_ATC_CLA LIKE 'N%' OR PHA_ATC_CLA LIKE 'C%')
 
 # Récupérer un aperçu des délivrances
@@ -426,8 +426,8 @@ kable(head(drugs_par_atc, 5))
 | PHA_ATC_CLA |   n | pourcentage |
 |:------------|----:|------------:|
 | C09AA02     |   9 |        25.0 |
-| C08CA01     |   6 |        16.7 |
 | C02AC01     |   6 |        16.7 |
+| C08CA01     |   6 |        16.7 |
 | C03AA03     |   6 |        16.7 |
 | C07AB07     |   4 |        11.1 |
 
