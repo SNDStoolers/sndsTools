@@ -4,7 +4,8 @@
 .RData
 .Ruserdata
 docs
-man
+man/*
+!man/figures
 *.tar.gz
 # github https token
 .github_token

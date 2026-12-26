@@ -11,6 +11,9 @@ site-lazy:
 # Build one vignette: usage make vignette FILE=vignettes/01-setup.Rmd
 vignette:
 	Rscript -e 'devtools::load_all();devtools::build_rmd("${FILE}")'
+# Render the README schema (requires node)
+schema:
+	npx -y @mermaid-js/mermaid-cli -i man/figures/schema.mmd -o man/figures/schema.png -s 2 -b white
 # install the package
 install:
 	Rscript -e 'devtools::install(upgrade=FALSE)'
