@@ -106,20 +106,20 @@
 </h2>
 <p>Chaque étude suit les mêmes étapes. Seuls les paramètres changent.</p>
 <pre class="mermaid"><code>flowchart TB
-    PARAM[/"&lt;b&gt;1 · Paramétrer&lt;/b&gt;&lt;br/&gt;période · codes · filtres"/]
-    CONN[("&lt;b&gt;Connexion&lt;/b&gt;&lt;br/&gt;portail CNAM ou données synthétiques")]
-    CIBLE["&lt;b&gt;2 · Cibler&lt;/b&gt;&lt;br/&gt;une fonction extract_*() sans filtre patient"]
-    IDS["&lt;b&gt;3 · Identifier&lt;/b&gt;&lt;br/&gt;retrieve_all_psa_*()"]
+    PARAM[/"&lt;b&gt;1 · Paramétrer&lt;/b&gt;&lt;br/&gt;période · codes · filtres&lt;br/&gt;&lt;i&gt;2024 · CIM-10 I61 à I64&lt;/i&gt;"/]
+    CONN[("&lt;b&gt;Connexion&lt;/b&gt;&lt;br/&gt;portail CNAM ou données synthétiques&lt;br/&gt;&lt;i&gt;connect_oracle()&lt;/i&gt;&lt;br/&gt;&lt;i&gt;connect_synthetic_data_avc()&lt;/i&gt;")]
+    CIBLE["&lt;b&gt;2 · Cibler&lt;/b&gt;&lt;br/&gt;une fonction extract_*() sans filtre patient&lt;br/&gt;&lt;i&gt;extract_stays_mcob()&lt;/i&gt;"]
+    IDS["&lt;b&gt;3 · Identifier&lt;/b&gt;&lt;br/&gt;tous les pseudo-NIR de chaque patient&lt;br/&gt;&lt;i&gt;retrieve_all_psa_from_psa()&lt;/i&gt;"]
 
     subgraph MODULES["&lt;b&gt;4 · Extraire&lt;/b&gt; : modules indépendants, à combiner"]
         direction TB
-        DCIR["&lt;b&gt;DCIR&lt;/b&gt;&lt;br/&gt;consultations&lt;br/&gt;médicaments&lt;br/&gt;indemnités journalières"]
+        DCIR["&lt;b&gt;DCIR&lt;/b&gt;&lt;br/&gt;consultations&lt;br/&gt;médicaments&lt;br/&gt;indemnités journalières&lt;br/&gt;&lt;i&gt;extract_consultations_erprsf()&lt;/i&gt;&lt;br/&gt;&lt;i&gt;extract_drugs_erphaf()&lt;/i&gt;"]
         PMSI["&lt;b&gt;PMSI&lt;/b&gt;&lt;br/&gt;séjours MCO&lt;br/&gt;séjours SSR&lt;br/&gt;consultations externes"]
-        REF["&lt;b&gt;Référentiels&lt;/b&gt;&lt;br/&gt;ALD&lt;br/&gt;décès"]
-        NEW["&lt;b&gt;Nouveau module&lt;/b&gt;&lt;br/&gt;qui · quand · quoi"]
+        REF["&lt;b&gt;Référentiels&lt;/b&gt;&lt;br/&gt;ALD&lt;br/&gt;décès&lt;br/&gt;&lt;i&gt;extract_longtermdiseases_irimbr()&lt;/i&gt;"]
+        NEW["&lt;b&gt;Nouveau module&lt;/b&gt;&lt;br/&gt;patient · date · code"]
     end
 
-    OUT["&lt;b&gt;5 · Analyser&lt;/b&gt;&lt;br/&gt;tables liées par BEN_IDT_ANO"]
+    OUT["&lt;b&gt;5 · Analyser&lt;/b&gt;&lt;br/&gt;tables liées par BEN_IDT_ANO&lt;br/&gt;&lt;i&gt;count(PHA_ATC_CLA)&lt;/i&gt;"]
 
     PARAM --&gt; CIBLE
     CONN --&gt; CIBLE
@@ -134,7 +134,7 @@
     class CONN,CIBLE,IDS,DCIR,PMSI,REF outil
     class NEW ajout
     style MODULES fill:none,stroke:#3b8ba5</code></pre>
-<p>Jaune : propre à l’étude. Bleu : fourni par <code>sndsTools</code>. Pointillés : extension.</p>
+<p>Jaune : propre à l’étude. Bleu : fourni par <code>sndsTools</code>. Pointillés : extension. En italique : les appels du <a href="https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html">tutoriel AVC</a>.</p>
 <ul>
 <li>
 <strong>Modulaire</strong> : une fonction par domaine de soins, utilisable seule.</li>
@@ -143,111 +143,6 @@
 <li>
 <strong>Généralisable</strong> : période, codes et patients sont des arguments.</li>
 </ul>
-<div class="section level3">
-<h3 id="exemple--le-tutoriel-avc">Exemple : le tutoriel AVC<a class="anchor" aria-label="anchor" href="#exemple--le-tutoriel-avc"></a>
-</h3>
-<table class="table">
-<colgroup>
-<col width="33%">
-<col width="33%">
-<col width="33%">
-</colgroup>
-<thead><tr>
-<th>Étape</th>
-<th><a href="https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html">Étude AVC</a></th>
-<th>À changer pour une autre étude</th>
-</tr></thead>
-<tbody>
-<tr>
-<td>1. Paramétrer</td>
-<td>2024, CIM-10 <code>I61</code> à <code>I64</code>
-</td>
-<td>Période, codes</td>
-</tr>
-<tr>
-<td>2. Cibler</td>
-<td><code><a href="reference/extract_stays_mcob.html">extract_stays_mcob()</a></code></td>
-<td>Source de ciblage : séjours, ALD, médicaments…</td>
-</tr>
-<tr>
-<td>3. Identifier</td>
-<td><code><a href="reference/retrieve_all_psa_from_psa.html">retrieve_all_psa_from_psa()</a></code></td>
-<td>Rien</td>
-</tr>
-<tr>
-<td>4. Extraire</td>
-<td>
-<code><a href="reference/extract_consultations_erprsf.html">extract_consultations_erprsf()</a></code>, <code><a href="reference/extract_longtermdiseases_irimbr.html">extract_longtermdiseases_irimbr()</a></code>, <code><a href="reference/extract_drugs_erphaf.html">extract_drugs_erphaf()</a></code>
-</td>
-<td>Modules et filtres</td>
-</tr>
-<tr>
-<td>5. Analyser</td>
-<td>Spécialités, ALD, classes ATC</td>
-<td>Analyses</td>
-</tr>
-</tbody>
-</table>
-</div>
-<div class="section level3">
-<h3 id="tables-de-sortie">Tables de sortie<a class="anchor" aria-label="anchor" href="#tables-de-sortie"></a>
-</h3>
-<p>Chaque table répond à trois questions : qui (<code>BEN_IDT_ANO</code>), quand (date), quoi (codes). Colonnes principales, avec un filtre patient :</p>
-<pre class="mermaid"><code>%%{init: {"er": {"nodeSpacing": 20, "rankSpacing": 60}}}%%
-erDiagram
-    direction LR
-    PATIENT["retrieve_all_psa_*()"] {
-        id BEN_IDT_ANO "patient"
-        id BEN_NIR_PSA "1 à n par patient"
-        id BEN_RNG_GEM "rang gémellaire"
-    }
-    SEJOUR_MCO["extract_stays_mcob()"] {
-        date EXE_SOI_DTD "entrée"
-        cim10 DGN_PAL "DP, aussi DGN_REL et ASS_DGN"
-    }
-    SEJOUR_SSR["extract_stays_ssr()"] {
-        date EXE_SOI_DTD "début de semaine"
-        cim10 MOR_PRP "aussi ETL_AFF et DGN_COD"
-    }
-    CONSULT_MCO["extract_consultations_mcofcstc()"] {
-        date EXE_SOI_DTD "consultation"
-        ccam CCAM_COD "aussi ACT_COD et EXE_SPE"
-    }
-    CONSULT_VILLE["extract_consultations_erprsf()"] {
-        date EXE_SOI_DTD "consultation"
-        code PSE_SPE_COD "aussi PRS_NAT_REF"
-    }
-    MEDICAMENT["extract_drugs_erphaf()"] {
-        date EXE_SOI_DTD "délivrance"
-        atc PHA_ATC_CLA "aussi PHA_PRS_C13"
-    }
-    MEDICAMENT_UCD["extract_drugs_erucdf()"] {
-        date EXE_SOI_DTD "délivrance"
-        ucd UCD_UCD_COD "médicament"
-    }
-    IJ["extract_ij_erprsf()"] {
-        date EXE_SOI_DTD "début, fin EXE_SOI_DTF"
-        code PRS_NAT_REF "nature de l'indemnité"
-    }
-    ALD["extract_longtermdiseases_irimbr()"] {
-        date IMB_ALD_DTD "début, fin IMB_ALD_DTF"
-        cim10 MED_MTF_COD "aussi IMB_ALD_NUM"
-    }
-    DECES["extract_deaths()"] {
-        date EXE_SOI_DTD "décès"
-        cim10 CIM_COD "cause, type dans STATUS"
-    }
-
-    PATIENT ||--o{ SEJOUR_MCO : ""
-    PATIENT ||--o{ SEJOUR_SSR : ""
-    PATIENT ||--o{ CONSULT_MCO : ""
-    PATIENT ||--o{ CONSULT_VILLE : ""
-    PATIENT ||--o{ MEDICAMENT : ""
-    PATIENT ||--o{ MEDICAMENT_UCD : ""
-    PATIENT ||--o{ IJ : ""
-    PATIENT ||--o{ ALD : ""
-    PATIENT ||--o{ DECES : ""</code></pre>
-</div>
 </div>
 <div class="section level2">
 <h2 id="historique">Historique<a class="anchor" aria-label="anchor" href="#historique"></a>
