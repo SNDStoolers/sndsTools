@@ -74,7 +74,7 @@ Dans cet ordre de priorité :
 
 - Les fonctions retournent une lazy table. Pour l'écrire dans Oracle, utiliser `create_table_from_query()`.
 
-- Format de la table de sortie : un data.frame avec une ligne par événement de soin. Les colonnes sont au minimum l'identifiant patient ((`BEN_NIR_PSA`, `BEN_RNG_GEM`) ou `NIR_ANO_17` et/ou `BEN_IDT_ANO`), une date de début `EXE_SOI_DTD`, éventuellement une date de fin, et une colonne par filtre utilisé. Les variables sont nommées en snake_case.
+- Format de la table de sortie : un data.frame avec une ligne par événement de soin. Les colonnes sont au minimum l'identifiant patient ((`BEN_NIR_PSA`, `BEN_RNG_GEM`) ou `NIR_ANO_17` et/ou `BEN_IDT_ANO`), une date de début `EXE_SOI_DTD`, éventuellement une date de fin, et une colonne par filtre utilisé. Les variables sont nommées en snake_case. Les colonnes reprises d'une table source gardent leur nom SNDS en majuscules (ex. `PFS_PFS_NUM`) ; les colonnes calculées sont en minuscules.
 
 ## Autres conventions
 
@@ -83,6 +83,9 @@ Dans cet ordre de priorité :
   - Pas d'overwrite sur une table existante.
 
   - Pas de suppression d'une table que l'on n'a pas créé dans la même fonction.
+
+- Tests :
+  - Partir de la table de données synthétiques `sndsTools::synthetic_data` pour les tests unitaires si possible. Modifier cette table pour l'adapter au test voulu. Si une table doit être créée pour un test, utiliser `tibble::tribble()` pour créer la table dans le test.
 
 ## Commentaires
 
