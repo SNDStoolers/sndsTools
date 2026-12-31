@@ -25,7 +25,7 @@ Ce package R simplifie les étapes d'extraction de données du SNDS sur des donn
 
 ## Schéma des données
 
-Chaque étude suit les mêmes étapes. Seuls les paramètres changent.
+Chaque étude suit les mêmes étapes avec des paramètres qui lui sont propres.
 
 ![Schéma des données : paramétrer, cibler, identifier, extraire, analyser](man/figures/schema.png)
 
