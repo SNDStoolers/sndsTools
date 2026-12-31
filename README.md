@@ -13,15 +13,21 @@ Ce package R permet d'extraire des données de recours aux soins du SNDS (Systè
 Ce package R simplifie les étapes d'extraction de données du SNDS sur des données utilisées dans la majorité des études sur le SNDS. Les principales fonctionnalités couvertes sont les suivantes :
 
 - Effectuer l'extraction des tables individuelles pour les données suivantes :
-    - Consultations dans le DCIR,
-    - Médicaments dans le DCIR,
-    - Affections de longue durée (ALD),
-    - Hospitalisations dans le MCO,
-    - Consultations dans le MCO.
+    - Consultations dans le DCIR : [`extract_consultations_erprsf()`](https://sndstoolers.github.io/sndsTools/reference/extract_consultations_erprsf.html),
+    - Indemnités journalières dans le DCIR : [`extract_ij_erprsf()`](https://sndstoolers.github.io/sndsTools/reference/extract_ij_erprsf.html),
+    - Délivrances de médicaments dans le DCIR : [`extract_drugs_erphaf()`](https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erphaf.html),
+    - Dispensations de médicaments en accès précoce dans le DCIR : [`extract_drugs_erucdf()`](https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erucdf.html),
+    - Affections de longue durée (ALD) : [`extract_longtermdiseases_irimbr()`](https://sndstoolers.github.io/sndsTools/reference/extract_longtermdiseases_irimbr.html),
+    - Diagnostics des séjours hospitaliers dans le MCO : [`extract_stays_mcob()`](https://sndstoolers.github.io/sndsTools/reference/extract_stays_mcob.html),
+    - Diagnostics des séjours de soins de réadaptation (SSR) : [`extract_stays_ssr()`](https://sndstoolers.github.io/sndsTools/reference/extract_stays_ssr.html),
+    - Consultations externes dans le MCO : [`extract_consultations_mcofcstc()`](https://sndstoolers.github.io/sndsTools/reference/extract_consultations_mcofcstc.html),
+    - Décès et leurs causes médicales : [`extract_deaths()`](https://sndstoolers.github.io/sndsTools/reference/extract_deaths.html).
 
 - Intègre les requêtes mois par mois sur la date de flux pour les données DCIR conformément aux recommandations de la CNAM.
 
 - Intègre les filtres qualités usuels pour exclure les lignes indésirables (ex. `PRS_DPN_QLP != 71` pour [exclure les remontées pour information dans le DCIR](https://documentation-snds.health-data-hub.fr/snds/fiches/sas_prestation_dcir.html#recommandations-pour-les-requetes)).
+
+Un tutoriel sur données fictives dans le cadre de l'AVC est fourni pour mieux comprendre comment appeler ces fonctions : [Tutoriel AVC](https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html).
 
 ## Schéma des données
 
