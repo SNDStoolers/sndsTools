@@ -30,7 +30,8 @@ principales fonctionnalités couvertes sont les suivantes :
 
 ## Schéma des données
 
-Chaque étude suit les mêmes étapes. Seuls les paramètres changent.
+Chaque étude suit les mêmes étapes avec des paramètres qui lui sont
+propres.
 
 ![Schéma des données : paramétrer, cibler, identifier, extraire,
 analyser](reference/figures/schema.png)
