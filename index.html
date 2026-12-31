@@ -83,16 +83,21 @@
 <li>
 <p>Effectuer l’extraction des tables individuelles pour les données suivantes :</p>
 <ul>
-<li>Consultations dans le DCIR,</li>
-<li>Médicaments dans le DCIR,</li>
-<li>Affections de longue durée (ALD),</li>
-<li>Hospitalisations dans le MCO,</li>
-<li>Consultations dans le MCO.</li>
+<li>Consultations dans le DCIR : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_consultations_erprsf.html"><code>extract_consultations_erprsf()</code></a>,</li>
+<li>Indemnités journalières dans le DCIR : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_ij_erprsf.html"><code>extract_ij_erprsf()</code></a>,</li>
+<li>Délivrances de médicaments dans le DCIR : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erphaf.html"><code>extract_drugs_erphaf()</code></a>,</li>
+<li>Dispensations de médicaments en accès précoce dans le DCIR : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_drugs_erucdf.html"><code>extract_drugs_erucdf()</code></a>,</li>
+<li>Affections de longue durée (ALD) : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_longtermdiseases_irimbr.html"><code>extract_longtermdiseases_irimbr()</code></a>,</li>
+<li>Diagnostics des séjours hospitaliers dans le MCO : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_stays_mcob.html"><code>extract_stays_mcob()</code></a>,</li>
+<li>Diagnostics des séjours de soins de réadaptation (SSR) : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_stays_ssr.html"><code>extract_stays_ssr()</code></a>,</li>
+<li>Consultations externes dans le MCO : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_consultations_mcofcstc.html"><code>extract_consultations_mcofcstc()</code></a>,</li>
+<li>Décès et leurs causes médicales : <a href="https://sndstoolers.github.io/sndsTools/reference/extract_deaths.html"><code>extract_deaths()</code></a>.</li>
 </ul>
 </li>
 <li><p>Intègre les requêtes mois par mois sur la date de flux pour les données DCIR conformément aux recommandations de la CNAM.</p></li>
 <li><p>Intègre les filtres qualités usuels pour exclure les lignes indésirables (ex. <code>PRS_DPN_QLP != 71</code> pour <a href="https://documentation-snds.health-data-hub.fr/snds/fiches/sas_prestation_dcir.html#recommandations-pour-les-requetes" class="external-link">exclure les remontées pour information dans le DCIR</a>).</p></li>
 </ul>
+<p>Un tutoriel sur données fictives dans le cadre de l’AVC est fourni pour mieux comprendre comment appeler ces fonctions : <a href="https://sndstoolers.github.io/sndsTools/articles/tutoriel_avc.html">Tutoriel AVC</a>.</p>
 </div>
 <div class="section level2">
 <h2 id="schéma-des-données">Schéma des données<a class="anchor" aria-label="anchor" href="#sch%C3%A9ma-des-donn%C3%A9es"></a>
